@@ -1,0 +1,21 @@
+{
+  "name": "bolday-tools",
+  "private": true,
+  "description": "Consent notice builder, watermark and printable form templates as zero-dependency web components that run entirely in your visitor's browser.",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs && node tools/bundle-templates.mjs",
+    "test": "node tests/run.mjs",
+    "test:unit": "node --test \"packages/*/test/**/*.test.js\"",
+    "test:browser": "node tests/run.mjs --only=BT-01,BT-02,BT-03,BT-04,BT-05,BT-14,BT-17,BT-18",
+    "check": "node tools/run-checks.mjs && node tools/check-pack.mjs",
+    "csp-probe": "node tests/csp-probe.mjs"
+  }
+}

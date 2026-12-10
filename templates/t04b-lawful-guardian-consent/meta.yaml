@@ -1,0 +1,129 @@
+id: BOLDAY-T04B-V1
+code: t04b
+version: 1
+slug: lawful-guardian-consent
+name: Lawful Guardian Consent
+status: draft
+regime: dpdp-2023
+regimeFrom: 2027-05-13
+reviewedOn: null
+languages:
+  - en
+orientation: portrait
+fields:
+  - key: business.name
+    label: Business name
+    kind: text
+    max: 41
+    required: true
+  - key: business.contact
+    label: Business phone or email
+    kind: contact
+    required: true
+  - key: person.first
+    label: 'Person: first name'
+    kind: text
+    max: 65
+    required: false
+    pair: person.last
+    person: true
+  - key: person.last
+    label: 'Person: last name'
+    kind: text
+    max: 65
+    required: false
+    pair: person.first
+    person: true
+  - key: person.born
+    label: Person’s date of birth
+    kind: date
+    minYear: 1900
+    required: false
+    person: true
+  - key: person.id
+    label: Person’s client, patient or student ID
+    kind: text
+    max: 65
+    required: false
+    person: true
+  - key: guardian.first
+    label: 'Guardian: first name'
+    kind: text
+    max: 65
+    required: false
+    pair: guardian.last
+    person: true
+  - key: guardian.last
+    label: 'Guardian: last name'
+    kind: text
+    max: 65
+    required: false
+    pair: guardian.first
+    person: true
+  - key: guardian.contact
+    label: Guardian’s mobile and email
+    kind: text
+    max: 65
+    required: false
+    person: true
+  - key: guardian.address
+    label: Guardian’s address
+    kind: text
+    max: 65
+    required: false
+    person: true
+  - key: order.type
+    label: Order type
+    kind: choice
+    required: false
+    person: true
+    options:
+      - value: court
+        label: Court or designated authority under the RPwD Act, 2016
+      - value: committee
+        label: Local level committee under the National Trust Act, 1999
+  - key: order.number
+    label: Order number
+    kind: text
+    max: 66
+    required: false
+    person: true
+  - key: order.by
+    label: Issued by
+    kind: text
+    max: 66
+    required: false
+    person: true
+  - key: order.date
+    label: Date of order
+    kind: date
+    minYear: 1990
+    required: false
+    person: true
+  - key: order.limits
+    label: Valid until, or limits
+    kind: text
+    max: 66
+    required: false
+    person: true
+  - key: use.service
+    label: The service we provide to the person
+    kind: tick
+    required: false
+  - key: use.records
+    label: Keeping the person’s records
+    kind: tick
+    required: false
+  - key: use.contact
+    label: Contacting the guardian
+    kind: tick
+    required: false
+  - key: use.other
+    label: Other
+    kind: tick
+    required: false
+  - key: use.otherWhat
+    label: The other use
+    kind: text
+    max: 26
+    required: false

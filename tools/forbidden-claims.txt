@@ -1,0 +1,52 @@
+# SPDX-FileCopyrightText: 2026 Magritte Technologies Private Limited
+# SPDX-License-Identifier: MIT
+#
+# Claim patterns for public text, read by tools/check-claims.mjs next to tools/forbidden-phrases.txt. One regular
+# expression per line, in the syntax JavaScript and Python share. Each is matched case-insensitively from a word
+# start, on text normalised as the phrase list is (NFKC, curly apostrophes as ', every dash as -, runs of space as
+# one). (?:\s+\S+){0,3} lets up to three words stand between ("blocks all screenshots").
+# Exact phrases in tools/allowed-phrases.txt are blanked out before matching.
+#
+# A line starting "outside-quotes: " is matched on the text with its quoted spans ("...") blanked: reported speech is
+# someone else's words. A claim that names Bolday in its sentence is matched on the whole text, quotes included, so a
+# quoted claim attributed to Bolday still fails.
+
+# screenshot-proof, screenshot proof, screenshotproof
+screen ?shot[- ]?proof
+# blocks / prevents / stops / disables (and their tenses) ... screenshots: "Bolday blocks screenshots", "prevents any screenshot"
+(?:block|prevent|stop|disable|forbid|ban)(?:s|ed|ing)?(?:\s+\S+){0,3}\s+screen ?shot(?:s|ting)?\b
+# screenshots are blocked / are prevented / are disabled / are impossible / aren't possible / are not possible
+screen ?shots?\s+(?:are|is|get|gets|will be|were)\s+(?:\S+\s+){0,2}(?:blocked|prevented|stopped|disabled|impossible|not possible)\b
+screen ?shots?\s+(?:aren't|isn't|won't be)\s+(?:\S+\s+){0,2}possible\b
+# no screenshots possible / no screenshot is possible
+no\s+screen ?shots?\s+(?:are\s+|is\s+)?possible\b
+# can't / cannot / can not / unable to (take a) screenshot
+(?:can't|cannot|can not|unable to|won't be able to)(?:\s+\S+){0,3}\s+(?:take\s+(?:a\s+|any\s+)?)?screen ?shots?\b
+#
+# Claims made by or about Bolday with compliant, compliance, blocks or impossible. In this repository the bare words
+# are refused too (tools/forbidden-phrases.txt); these patterns stay as the second layer.
+# Bolday, in one sentence with compliant / compliance guaranteed / blocks, blocked, blocking / impossible (either order).
+# Only the verb's forms: a bare "block" is a noun as often ("Bolday in one block", a Consent Manager test's heading).
+\bBolday\b[^.!?]*?\b(?:(?:fully\s+|100%\s+)?(?:DPDP[-\s]+)?compliant|compliance\s+(?:is\s+)?guaranteed|guarantee[sd]?\s+compliance|blocks|blocked|blocking|impossible)\b
+\b(?:compliant|blocked|impossible)\b[^.!?]*?\bBolday\b
+# compliance guaranteed, guaranteed compliance (no one guarantees it)
+\b(?:compliance\s+(?:is\s+)?guaranteed|guarantee[sd]?\s+(?:your\s+|full\s+)?compliance)\b
+# we / we're / we are / our app … compliant: "we're DPDP compliant", "we are fully compliant", "our vault is compliant"
+outside-quotes: \b(?:we|we're|we are|we've been|we have been|our\s+(?:app|product|service|platform|vault|tool|site|system|company))\b(?:\s+\S+){0,4}?\s+(?:fully\s+|100%\s+|completely\s+)?(?:DPDP[-\s]+)?compliant\b
+# we block / we've blocked / we're blocking …
+outside-quotes: \b(?:we|we've|we have|we're|we are)\s+(?:\S+\s+){0,2}?(?:block|blocks|blocked|blocking)\b
+# we make … impossible: "we make fraud impossible", "we've made it impossible to …"
+outside-quotes: \b(?:we|we've|we have|we're|we are)\s+(?:\S+\s+){0,2}?(?:make|makes|made|making)\b(?:\s+\S+){0,5}?\s+impossible\b
+# DPDP ready (a space or nothing for the hyphen; the phrase list has the hyphen form), tamperproof
+\bDPDP[-\s]*ready\b
+\btamper[-\s]*proof\b
+# approvals and legal standing nobody has granted: "approved by the Data Protection Board", "RBI approved", "lawyer-approved",
+# "legally valid", "court-ready"
+\b(?:approved|endorsed|verified|certified)\s+by\s+(?:the\s+)?(?:Data\s+Protection\s+Board|DPB|MeitY|RBI|SEBI|IRDAI|UIDAI|government|regulators?|courts?|lawyers?|counsel)\b
+\b(?:RBI|MeitY|SEBI|IRDAI|UIDAI|DPB|government|regulator|court|lawyer|counsel)[-\s]+(?:approved|endorsed|certified|verified)\b
+\blegally\s+(?:valid|binding|enforceable)\b
+\bcourt[-\s]*ready\b
+# stops / prevents scammers, scams, fraud
+\b(?:stop|stops|stopped|prevent|prevents|prevented|eliminate|eliminates|eliminated)\s+(?:all\s+|any\s+)?(?:scammers?|scams?|fraudsters?|fraud)\b
+# we never share / sell / leak your data
+outside-quotes: \bwe\s+(?:will\s+)?never\s+(?:share|sell|leak|see|read|store|lose)\b

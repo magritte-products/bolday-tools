@@ -1,0 +1,306 @@
+id: BOLDAY-T01-V1
+code: t01
+version: 1
+slug: personal-data-inventory
+name: Personal Data Inventory and Processing Record
+status: draft
+regime: dpdp-2023
+regimeFrom: 2027-05-13
+reviewedOn: null
+languages:
+  - en
+orientation: landscape
+fields:
+  - key: business.name
+    label: Business name
+    kind: text
+    max: 44
+    required: true
+  - key: privacy.first
+    label: 'Privacy contact: first name'
+    kind: text
+    max: 18
+    required: true
+    pair: privacy.last
+  - key: privacy.last
+    label: 'Privacy contact: last name'
+    kind: text
+    max: 18
+    required: true
+    pair: privacy.first
+  - key: privacy.phone
+    label: Privacy contact phone
+    kind: phone
+    required: true
+  - key: completed.first
+    label: 'Completed by: first name'
+    kind: text
+    max: 18
+    required: false
+    pair: completed.last
+  - key: completed.last
+    label: 'Completed by: last name'
+    kind: text
+    max: 18
+    required: false
+    pair: completed.first
+  - key: completed.date
+    label: Date completed
+    kind: date
+    minYear: 2000
+    required: false
+  - key: review
+    label: Next review due
+    kind: date
+    minYear: 2000
+    required: false
+  - key: row1.what
+    label: What we collect
+    kind: text
+    max: 13
+    required: false
+  - key: row1.whom
+    label: From whom
+    kind: text
+    max: 13
+    required: false
+  - key: row1.why
+    label: Why we need it
+    kind: text
+    max: 13
+    required: false
+  - key: row1.basis
+    label: Lawful basis
+    kind: text
+    max: 21
+    required: false
+  - key: row1.where
+    label: Where it is kept
+    kind: text
+    max: 13
+    required: false
+  - key: row1.who
+    label: Who can see it
+    kind: text
+    max: 13
+    required: false
+  - key: row1.shared
+    label: Shared with
+    kind: text
+    max: 13
+    required: false
+  - key: row1.abroad
+    label: Sent outside India?
+    kind: text
+    max: 18
+    required: false
+  - key: row1.security
+    label: Security in place
+    kind: text
+    max: 13
+    required: false
+  - key: row1.until
+    label: Keep until
+    kind: text
+    max: 17
+    required: false
+  - key: row2.what
+    label: What we collect
+    kind: text
+    max: 13
+    required: false
+  - key: row2.whom
+    label: From whom
+    kind: text
+    max: 13
+    required: false
+  - key: row2.why
+    label: Why we need it
+    kind: text
+    max: 13
+    required: false
+  - key: row2.basis
+    label: Lawful basis
+    kind: text
+    max: 21
+    required: false
+  - key: row2.where
+    label: Where it is kept
+    kind: text
+    max: 13
+    required: false
+  - key: row2.who
+    label: Who can see it
+    kind: text
+    max: 13
+    required: false
+  - key: row2.shared
+    label: Shared with
+    kind: text
+    max: 13
+    required: false
+  - key: row2.abroad
+    label: Sent outside India?
+    kind: text
+    max: 18
+    required: false
+  - key: row2.security
+    label: Security in place
+    kind: text
+    max: 13
+    required: false
+  - key: row2.until
+    label: Keep until
+    kind: text
+    max: 17
+    required: false
+  - key: row3.what
+    label: What we collect
+    kind: text
+    max: 13
+    required: false
+  - key: row3.whom
+    label: From whom
+    kind: text
+    max: 13
+    required: false
+  - key: row3.why
+    label: Why we need it
+    kind: text
+    max: 13
+    required: false
+  - key: row3.basis
+    label: Lawful basis
+    kind: text
+    max: 21
+    required: false
+  - key: row3.where
+    label: Where it is kept
+    kind: text
+    max: 13
+    required: false
+  - key: row3.who
+    label: Who can see it
+    kind: text
+    max: 13
+    required: false
+  - key: row3.shared
+    label: Shared with
+    kind: text
+    max: 13
+    required: false
+  - key: row3.abroad
+    label: Sent outside India?
+    kind: text
+    max: 18
+    required: false
+  - key: row3.security
+    label: Security in place
+    kind: text
+    max: 13
+    required: false
+  - key: row3.until
+    label: Keep until
+    kind: text
+    max: 17
+    required: false
+  - key: row4.what
+    label: What we collect
+    kind: text
+    max: 13
+    required: false
+  - key: row4.whom
+    label: From whom
+    kind: text
+    max: 13
+    required: false
+  - key: row4.why
+    label: Why we need it
+    kind: text
+    max: 13
+    required: false
+  - key: row4.basis
+    label: Lawful basis
+    kind: text
+    max: 21
+    required: false
+  - key: row4.where
+    label: Where it is kept
+    kind: text
+    max: 13
+    required: false
+  - key: row4.who
+    label: Who can see it
+    kind: text
+    max: 13
+    required: false
+  - key: row4.shared
+    label: Shared with
+    kind: text
+    max: 13
+    required: false
+  - key: row4.abroad
+    label: Sent outside India?
+    kind: text
+    max: 18
+    required: false
+  - key: row4.security
+    label: Security in place
+    kind: text
+    max: 13
+    required: false
+  - key: row4.until
+    label: Keep until
+    kind: text
+    max: 17
+    required: false
+  - key: row5.what
+    label: What we collect
+    kind: text
+    max: 13
+    required: false
+  - key: row5.whom
+    label: From whom
+    kind: text
+    max: 13
+    required: false
+  - key: row5.why
+    label: Why we need it
+    kind: text
+    max: 13
+    required: false
+  - key: row5.basis
+    label: Lawful basis
+    kind: text
+    max: 21
+    required: false
+  - key: row5.where
+    label: Where it is kept
+    kind: text
+    max: 13
+    required: false
+  - key: row5.who
+    label: Who can see it
+    kind: text
+    max: 13
+    required: false
+  - key: row5.shared
+    label: Shared with
+    kind: text
+    max: 13
+    required: false
+  - key: row5.abroad
+    label: Sent outside India?
+    kind: text
+    max: 18
+    required: false
+  - key: row5.security
+    label: Security in place
+    kind: text
+    max: 13
+    required: false
+  - key: row5.until
+    label: Keep until
+    kind: text
+    max: 17
+    required: false

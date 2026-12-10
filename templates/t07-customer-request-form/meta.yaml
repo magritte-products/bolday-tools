@@ -1,0 +1,23 @@
+id: BOLDAY-T07-V1
+code: t07
+version: 1
+slug: customer-request-form
+name: Request Form
+status: draft
+regime: dpdp-2023
+regimeFrom: 2027-05-13
+reviewedOn: null
+languages:
+  - en
+orientation: portrait
+footerName: Request Form and Identity Check
+fields:
+  - key: business.name
+    label: Business name
+    kind: text
+    max: 41
+    required: true
+  - key: business.contact
+    label: Business phone or email
+    kind: contact
+    required: true

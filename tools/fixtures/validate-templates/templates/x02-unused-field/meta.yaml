@@ -1,0 +1,22 @@
+id: BOLDAY-X02-V1
+code: x02
+version: 1
+slug: unused-field
+name: Unused Field Fixture
+status: draft
+regime: dpdp-2023
+regimeFrom: null
+reviewedOn: null
+languages:
+  - en
+orientation: portrait
+fields:
+  - key: business.name
+    label: Business name
+    kind: text
+    max: 40
+    required: false
+  - key: done1
+    label: Done
+    kind: tick
+    required: false

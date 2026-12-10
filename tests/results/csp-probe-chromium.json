@@ -1,0 +1,791 @@
+{
+  "engine": "chromium",
+  "status": "ran",
+  "browserVersion": "158.0.8127.36",
+  "measuredAt": "2026-12-03T15:29:18.980Z",
+  "planted": null,
+  "methods": [
+    {
+      "id": "link-self",
+      "kind": "link",
+      "note": "positive control: <link rel=stylesheet> from the same origin"
+    },
+    {
+      "id": "constructable-replaceSync",
+      "kind": "constructable",
+      "note": "new CSSStyleSheet() + replaceSync() + adoptedStyleSheets"
+    },
+    {
+      "id": "constructable-replace",
+      "kind": "constructable",
+      "note": "new CSSStyleSheet() + await replace() + adoptedStyleSheets"
+    },
+    {
+      "id": "constructable-insertRule",
+      "kind": "constructable",
+      "note": "new CSSStyleSheet() + insertRule() + adoptedStyleSheets"
+    },
+    {
+      "id": "style-element",
+      "kind": "style",
+      "note": "<style> element without a nonce"
+    },
+    {
+      "id": "style-element-nonce",
+      "kind": "style",
+      "note": "<style nonce> carrying the page nonce (the strict variant lists no nonce)"
+    },
+    {
+      "id": "style-attribute",
+      "kind": "attribute",
+      "note": "inline style= attribute via setAttribute (must be blocked: self-check)"
+    },
+    {
+      "id": "cssom-property",
+      "kind": "cssom",
+      "note": "element.style.setProperty() (informative: CSSOM, not markup)"
+    }
+  ],
+  "variants": [
+    {
+      "variant": "strict",
+      "csp": "default-src 'self'; style-src 'self'",
+      "cspHeaderPresent": true,
+      "scriptError": null,
+      "screen": [
+        {
+          "method": "link-self",
+          "scope": "light",
+          "variant": "strict",
+          "expected": "rgb(10, 20, 30)",
+          "computed": "rgb(10, 20, 30)",
+          "applied": true,
+          "unsupported": false,
+          "error": null,
+          "detail": "static <link> in the document head"
+        },
+        {
+          "method": "link-self",
+          "scope": "shadow",
+          "variant": "strict",
+          "expected": "rgb(10, 20, 130)",
+          "computed": "rgb(10, 20, 130)",
+          "applied": true,
+          "unsupported": false,
+          "error": null,
+          "detail": "link load"
+        },
+        {
+          "method": "constructable-replaceSync",
+          "scope": "light",
+          "variant": "strict",
+          "expected": "rgb(11, 20, 30)",
+          "computed": "rgb(11, 20, 30)",
+          "applied": true,
+          "unsupported": false,
+          "error": null,
+          "detail": "sheet.cssRules.length=2"
+        },
+        {
+          "method": "constructable-replaceSync",
+          "scope": "shadow",
+          "variant": "strict",
+          "expected": "rgb(11, 20, 130)",
+          "computed": "rgb(11, 20, 130)",
+          "applied": true,
+          "unsupported": false,
+          "error": null,
+          "detail": "sheet.cssRules.length=2"
+        },
+        {
+          "method": "constructable-replace",
+          "scope": "light",
+          "variant": "strict",
+          "expected": "rgb(12, 20, 30)",
+          "computed": "rgb(12, 20, 30)",
+          "applied": true,
+          "unsupported": false,
+          "error": null,
+          "detail": "sheet.cssRules.length=2"
+        },
+        {
+          "method": "constructable-replace",
+          "scope": "shadow",
+          "variant": "strict",
+          "expected": "rgb(12, 20, 130)",
+          "computed": "rgb(12, 20, 130)",
+          "applied": true,
+          "unsupported": false,
+          "error": null,
+          "detail": "sheet.cssRules.length=2"
+        },
+        {
+          "method": "constructable-insertRule",
+          "scope": "light",
+          "variant": "strict",
+          "expected": "rgb(13, 20, 30)",
+          "computed": "rgb(13, 20, 30)",
+          "applied": true,
+          "unsupported": false,
+          "error": null,
+          "detail": "sheet.cssRules.length=2"
+        },
+        {
+          "method": "constructable-insertRule",
+          "scope": "shadow",
+          "variant": "strict",
+          "expected": "rgb(13, 20, 130)",
+          "computed": "rgb(13, 20, 130)",
+          "applied": true,
+          "unsupported": false,
+          "error": null,
+          "detail": "sheet.cssRules.length=2"
+        },
+        {
+          "method": "style-element",
+          "scope": "light",
+          "variant": "strict",
+          "expected": "rgb(14, 20, 30)",
+          "computed": "rgb(0, 0, 0)",
+          "applied": false,
+          "unsupported": false,
+          "error": null,
+          "detail": "style.sheet null, cssRules=null"
+        },
+        {
+          "method": "style-element",
+          "scope": "shadow",
+          "variant": "strict",
+          "expected": "rgb(14, 20, 130)",
+          "computed": "rgb(0, 0, 0)",
+          "applied": false,
+          "unsupported": false,
+          "error": null,
+          "detail": "style.sheet null, cssRules=null"
+        },
+        {
+          "method": "style-element-nonce",
+          "scope": "light",
+          "variant": "strict",
+          "expected": "rgb(15, 20, 30)",
+          "computed": "rgb(0, 0, 0)",
+          "applied": false,
+          "unsupported": false,
+          "error": null,
+          "detail": "style.sheet null, cssRules=null"
+        },
+        {
+          "method": "style-element-nonce",
+          "scope": "shadow",
+          "variant": "strict",
+          "expected": "rgb(15, 20, 130)",
+          "computed": "rgb(0, 0, 0)",
+          "applied": false,
+          "unsupported": false,
+          "error": null,
+          "detail": "style.sheet null, cssRules=null"
+        },
+        {
+          "method": "style-attribute",
+          "scope": "light",
+          "variant": "strict",
+          "expected": "rgb(16, 20, 30)",
+          "computed": "rgb(0, 0, 0)",
+          "applied": false,
+          "unsupported": false,
+          "error": null,
+          "detail": "setAttribute(style)"
+        },
+        {
+          "method": "style-attribute",
+          "scope": "shadow",
+          "variant": "strict",
+          "expected": "rgb(16, 20, 130)",
+          "computed": "rgb(0, 0, 0)",
+          "applied": false,
+          "unsupported": false,
+          "error": null,
+          "detail": "setAttribute(style)"
+        },
+        {
+          "method": "cssom-property",
+          "scope": "light",
+          "variant": "strict",
+          "expected": "rgb(17, 20, 30)",
+          "computed": "rgb(17, 20, 30)",
+          "applied": true,
+          "unsupported": false,
+          "error": null,
+          "detail": "style.setProperty(color)"
+        },
+        {
+          "method": "cssom-property",
+          "scope": "shadow",
+          "variant": "strict",
+          "expected": "rgb(17, 20, 130)",
+          "computed": "rgb(17, 20, 130)",
+          "applied": true,
+          "unsupported": false,
+          "error": null,
+          "detail": "style.setProperty(color)"
+        }
+      ],
+      "print": [
+        {
+          "method": "link-self",
+          "scope": "light",
+          "variant": "strict",
+          "expected": "rgb(10, 200, 30)",
+          "computed": "rgb(10, 200, 30)",
+          "applied": true
+        },
+        {
+          "method": "link-self",
+          "scope": "shadow",
+          "variant": "strict",
+          "expected": "rgb(10, 200, 130)",
+          "computed": "rgb(10, 200, 130)",
+          "applied": true
+        },
+        {
+          "method": "constructable-replaceSync",
+          "scope": "light",
+          "variant": "strict",
+          "expected": "rgb(11, 200, 30)",
+          "computed": "rgb(11, 200, 30)",
+          "applied": true
+        },
+        {
+          "method": "constructable-replaceSync",
+          "scope": "shadow",
+          "variant": "strict",
+          "expected": "rgb(11, 200, 130)",
+          "computed": "rgb(11, 200, 130)",
+          "applied": true
+        },
+        {
+          "method": "constructable-replace",
+          "scope": "light",
+          "variant": "strict",
+          "expected": "rgb(12, 200, 30)",
+          "computed": "rgb(12, 200, 30)",
+          "applied": true
+        },
+        {
+          "method": "constructable-replace",
+          "scope": "shadow",
+          "variant": "strict",
+          "expected": "rgb(12, 200, 130)",
+          "computed": "rgb(12, 200, 130)",
+          "applied": true
+        },
+        {
+          "method": "constructable-insertRule",
+          "scope": "light",
+          "variant": "strict",
+          "expected": "rgb(13, 200, 30)",
+          "computed": "rgb(13, 200, 30)",
+          "applied": true
+        },
+        {
+          "method": "constructable-insertRule",
+          "scope": "shadow",
+          "variant": "strict",
+          "expected": "rgb(13, 200, 130)",
+          "computed": "rgb(13, 200, 130)",
+          "applied": true
+        },
+        {
+          "method": "style-element",
+          "scope": "light",
+          "variant": "strict",
+          "expected": "rgb(14, 200, 30)",
+          "computed": "rgb(0, 0, 0)",
+          "applied": false
+        },
+        {
+          "method": "style-element",
+          "scope": "shadow",
+          "variant": "strict",
+          "expected": "rgb(14, 200, 130)",
+          "computed": "rgb(0, 0, 0)",
+          "applied": false
+        },
+        {
+          "method": "style-element-nonce",
+          "scope": "light",
+          "variant": "strict",
+          "expected": "rgb(15, 200, 30)",
+          "computed": "rgb(0, 0, 0)",
+          "applied": false
+        },
+        {
+          "method": "style-element-nonce",
+          "scope": "shadow",
+          "variant": "strict",
+          "expected": "rgb(15, 200, 130)",
+          "computed": "rgb(0, 0, 0)",
+          "applied": false
+        }
+      ],
+      "violations": [
+        {
+          "during": "style-element/light",
+          "target": "light:style[data-method=style-element]",
+          "violatedDirective": "style-src-elem",
+          "effectiveDirective": "style-src-elem",
+          "blockedURI": "inline",
+          "disposition": "enforce",
+          "sample": "",
+          "lineNumber": 95,
+          "columnNumber": 19
+        },
+        {
+          "during": "style-element/shadow",
+          "target": "shadow:style[data-method=style-element]",
+          "violatedDirective": "style-src-elem",
+          "effectiveDirective": "style-src-elem",
+          "blockedURI": "inline",
+          "disposition": "enforce",
+          "sample": "",
+          "lineNumber": 95,
+          "columnNumber": 19
+        },
+        {
+          "during": "style-element-nonce/light",
+          "target": "light:style[data-method=style-element-nonce]",
+          "violatedDirective": "style-src-elem",
+          "effectiveDirective": "style-src-elem",
+          "blockedURI": "inline",
+          "disposition": "enforce",
+          "sample": "",
+          "lineNumber": 95,
+          "columnNumber": 19
+        },
+        {
+          "during": "style-element-nonce/shadow",
+          "target": "shadow:style[data-method=style-element-nonce]",
+          "violatedDirective": "style-src-elem",
+          "effectiveDirective": "style-src-elem",
+          "blockedURI": "inline",
+          "disposition": "enforce",
+          "sample": "",
+          "lineNumber": 95,
+          "columnNumber": 19
+        },
+        {
+          "during": "style-attribute/light",
+          "target": "light:div#l-style-attribute",
+          "violatedDirective": "style-src-attr",
+          "effectiveDirective": "style-src-attr",
+          "blockedURI": "inline",
+          "disposition": "enforce",
+          "sample": "",
+          "lineNumber": 101,
+          "columnNumber": 16
+        },
+        {
+          "during": "style-attribute/shadow",
+          "target": "shadow:div#s-style-attribute",
+          "violatedDirective": "style-src-attr",
+          "effectiveDirective": "style-src-attr",
+          "blockedURI": "inline",
+          "disposition": "enforce",
+          "sample": "",
+          "lineNumber": 101,
+          "columnNumber": 16
+        }
+      ],
+      "console": [
+        {
+          "type": "error",
+          "text": "Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-h3ky8rMynS/Aqko9wSEY3DYOB6uvqs9vjelacJFgpwE='), or a nonce ('nonce-<random>') is required to enable inline execution. The action has been blocked."
+        },
+        {
+          "type": "error",
+          "text": "Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-+f3POBJI8UJTXpzoFvjRqjENehkQYo0jHtkqBi6X3Tc='), or a nonce ('nonce-<random>') is required to enable inline execution. The action has been blocked."
+        },
+        {
+          "type": "error",
+          "text": "Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-9DWPIbIpr2LB16ajPPahdahdvLbUeQArnhN1OXRXBZU='), or a nonce ('nonce-<random>') is required to enable inline execution. The action has been blocked."
+        },
+        {
+          "type": "error",
+          "text": "Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-PuIn1X6KLCwcg72ocv4vxdbY6sh6TzrhOAQcDz925Ek='), or a nonce ('nonce-<random>') is required to enable inline execution. The action has been blocked."
+        },
+        {
+          "type": "error",
+          "text": "Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-ygrPl6dzp8p2Ii/eUvGUptgXmWesugyqs4PfCs6EmJY='), or a nonce ('nonce-<random>') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked."
+        },
+        {
+          "type": "error",
+          "text": "Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-q4nrXcWXT1m0aLOWuR+TKF6VAj19q7bH5GvtUMO2/IA='), or a nonce ('nonce-<random>') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked."
+        }
+      ],
+      "pageErrors": [],
+      "requests": [
+        "/strict",
+        "/probe.css",
+        "/probe.mjs",
+        "/probe-shadow.css"
+      ]
+    },
+    {
+      "variant": "nonce",
+      "csp": "default-src 'self'; style-src 'self' 'nonce-<random>'",
+      "cspHeaderPresent": true,
+      "scriptError": null,
+      "screen": [
+        {
+          "method": "link-self",
+          "scope": "light",
+          "variant": "nonce",
+          "expected": "rgb(10, 20, 30)",
+          "computed": "rgb(10, 20, 30)",
+          "applied": true,
+          "unsupported": false,
+          "error": null,
+          "detail": "static <link> in the document head"
+        },
+        {
+          "method": "link-self",
+          "scope": "shadow",
+          "variant": "nonce",
+          "expected": "rgb(10, 20, 130)",
+          "computed": "rgb(10, 20, 130)",
+          "applied": true,
+          "unsupported": false,
+          "error": null,
+          "detail": "link load"
+        },
+        {
+          "method": "constructable-replaceSync",
+          "scope": "light",
+          "variant": "nonce",
+          "expected": "rgb(11, 20, 30)",
+          "computed": "rgb(11, 20, 30)",
+          "applied": true,
+          "unsupported": false,
+          "error": null,
+          "detail": "sheet.cssRules.length=2"
+        },
+        {
+          "method": "constructable-replaceSync",
+          "scope": "shadow",
+          "variant": "nonce",
+          "expected": "rgb(11, 20, 130)",
+          "computed": "rgb(11, 20, 130)",
+          "applied": true,
+          "unsupported": false,
+          "error": null,
+          "detail": "sheet.cssRules.length=2"
+        },
+        {
+          "method": "constructable-replace",
+          "scope": "light",
+          "variant": "nonce",
+          "expected": "rgb(12, 20, 30)",
+          "computed": "rgb(12, 20, 30)",
+          "applied": true,
+          "unsupported": false,
+          "error": null,
+          "detail": "sheet.cssRules.length=2"
+        },
+        {
+          "method": "constructable-replace",
+          "scope": "shadow",
+          "variant": "nonce",
+          "expected": "rgb(12, 20, 130)",
+          "computed": "rgb(12, 20, 130)",
+          "applied": true,
+          "unsupported": false,
+          "error": null,
+          "detail": "sheet.cssRules.length=2"
+        },
+        {
+          "method": "constructable-insertRule",
+          "scope": "light",
+          "variant": "nonce",
+          "expected": "rgb(13, 20, 30)",
+          "computed": "rgb(13, 20, 30)",
+          "applied": true,
+          "unsupported": false,
+          "error": null,
+          "detail": "sheet.cssRules.length=2"
+        },
+        {
+          "method": "constructable-insertRule",
+          "scope": "shadow",
+          "variant": "nonce",
+          "expected": "rgb(13, 20, 130)",
+          "computed": "rgb(13, 20, 130)",
+          "applied": true,
+          "unsupported": false,
+          "error": null,
+          "detail": "sheet.cssRules.length=2"
+        },
+        {
+          "method": "style-element",
+          "scope": "light",
+          "variant": "nonce",
+          "expected": "rgb(14, 20, 30)",
+          "computed": "rgb(0, 0, 0)",
+          "applied": false,
+          "unsupported": false,
+          "error": null,
+          "detail": "style.sheet null, cssRules=null"
+        },
+        {
+          "method": "style-element",
+          "scope": "shadow",
+          "variant": "nonce",
+          "expected": "rgb(14, 20, 130)",
+          "computed": "rgb(0, 0, 0)",
+          "applied": false,
+          "unsupported": false,
+          "error": null,
+          "detail": "style.sheet null, cssRules=null"
+        },
+        {
+          "method": "style-element-nonce",
+          "scope": "light",
+          "variant": "nonce",
+          "expected": "rgb(15, 20, 30)",
+          "computed": "rgb(15, 20, 30)",
+          "applied": true,
+          "unsupported": false,
+          "error": null,
+          "detail": "style.sheet present, cssRules=2"
+        },
+        {
+          "method": "style-element-nonce",
+          "scope": "shadow",
+          "variant": "nonce",
+          "expected": "rgb(15, 20, 130)",
+          "computed": "rgb(15, 20, 130)",
+          "applied": true,
+          "unsupported": false,
+          "error": null,
+          "detail": "style.sheet present, cssRules=2"
+        },
+        {
+          "method": "style-attribute",
+          "scope": "light",
+          "variant": "nonce",
+          "expected": "rgb(16, 20, 30)",
+          "computed": "rgb(0, 0, 0)",
+          "applied": false,
+          "unsupported": false,
+          "error": null,
+          "detail": "setAttribute(style)"
+        },
+        {
+          "method": "style-attribute",
+          "scope": "shadow",
+          "variant": "nonce",
+          "expected": "rgb(16, 20, 130)",
+          "computed": "rgb(0, 0, 0)",
+          "applied": false,
+          "unsupported": false,
+          "error": null,
+          "detail": "setAttribute(style)"
+        },
+        {
+          "method": "cssom-property",
+          "scope": "light",
+          "variant": "nonce",
+          "expected": "rgb(17, 20, 30)",
+          "computed": "rgb(17, 20, 30)",
+          "applied": true,
+          "unsupported": false,
+          "error": null,
+          "detail": "style.setProperty(color)"
+        },
+        {
+          "method": "cssom-property",
+          "scope": "shadow",
+          "variant": "nonce",
+          "expected": "rgb(17, 20, 130)",
+          "computed": "rgb(17, 20, 130)",
+          "applied": true,
+          "unsupported": false,
+          "error": null,
+          "detail": "style.setProperty(color)"
+        }
+      ],
+      "print": [
+        {
+          "method": "link-self",
+          "scope": "light",
+          "variant": "nonce",
+          "expected": "rgb(10, 200, 30)",
+          "computed": "rgb(10, 200, 30)",
+          "applied": true
+        },
+        {
+          "method": "link-self",
+          "scope": "shadow",
+          "variant": "nonce",
+          "expected": "rgb(10, 200, 130)",
+          "computed": "rgb(10, 200, 130)",
+          "applied": true
+        },
+        {
+          "method": "constructable-replaceSync",
+          "scope": "light",
+          "variant": "nonce",
+          "expected": "rgb(11, 200, 30)",
+          "computed": "rgb(11, 200, 30)",
+          "applied": true
+        },
+        {
+          "method": "constructable-replaceSync",
+          "scope": "shadow",
+          "variant": "nonce",
+          "expected": "rgb(11, 200, 130)",
+          "computed": "rgb(11, 200, 130)",
+          "applied": true
+        },
+        {
+          "method": "constructable-replace",
+          "scope": "light",
+          "variant": "nonce",
+          "expected": "rgb(12, 200, 30)",
+          "computed": "rgb(12, 200, 30)",
+          "applied": true
+        },
+        {
+          "method": "constructable-replace",
+          "scope": "shadow",
+          "variant": "nonce",
+          "expected": "rgb(12, 200, 130)",
+          "computed": "rgb(12, 200, 130)",
+          "applied": true
+        },
+        {
+          "method": "constructable-insertRule",
+          "scope": "light",
+          "variant": "nonce",
+          "expected": "rgb(13, 200, 30)",
+          "computed": "rgb(13, 200, 30)",
+          "applied": true
+        },
+        {
+          "method": "constructable-insertRule",
+          "scope": "shadow",
+          "variant": "nonce",
+          "expected": "rgb(13, 200, 130)",
+          "computed": "rgb(13, 200, 130)",
+          "applied": true
+        },
+        {
+          "method": "style-element",
+          "scope": "light",
+          "variant": "nonce",
+          "expected": "rgb(14, 200, 30)",
+          "computed": "rgb(0, 0, 0)",
+          "applied": false
+        },
+        {
+          "method": "style-element",
+          "scope": "shadow",
+          "variant": "nonce",
+          "expected": "rgb(14, 200, 130)",
+          "computed": "rgb(0, 0, 0)",
+          "applied": false
+        },
+        {
+          "method": "style-element-nonce",
+          "scope": "light",
+          "variant": "nonce",
+          "expected": "rgb(15, 200, 30)",
+          "computed": "rgb(15, 200, 30)",
+          "applied": true
+        },
+        {
+          "method": "style-element-nonce",
+          "scope": "shadow",
+          "variant": "nonce",
+          "expected": "rgb(15, 200, 130)",
+          "computed": "rgb(15, 200, 130)",
+          "applied": true
+        }
+      ],
+      "violations": [
+        {
+          "during": "style-element/light",
+          "target": "light:style[data-method=style-element]",
+          "violatedDirective": "style-src-elem",
+          "effectiveDirective": "style-src-elem",
+          "blockedURI": "inline",
+          "disposition": "enforce",
+          "sample": "",
+          "lineNumber": 95,
+          "columnNumber": 19
+        },
+        {
+          "during": "style-element/shadow",
+          "target": "shadow:style[data-method=style-element]",
+          "violatedDirective": "style-src-elem",
+          "effectiveDirective": "style-src-elem",
+          "blockedURI": "inline",
+          "disposition": "enforce",
+          "sample": "",
+          "lineNumber": 95,
+          "columnNumber": 19
+        },
+        {
+          "during": "style-attribute/light",
+          "target": "light:div#l-style-attribute",
+          "violatedDirective": "style-src-attr",
+          "effectiveDirective": "style-src-attr",
+          "blockedURI": "inline",
+          "disposition": "enforce",
+          "sample": "",
+          "lineNumber": 101,
+          "columnNumber": 16
+        },
+        {
+          "during": "style-attribute/shadow",
+          "target": "shadow:div#s-style-attribute",
+          "violatedDirective": "style-src-attr",
+          "effectiveDirective": "style-src-attr",
+          "blockedURI": "inline",
+          "disposition": "enforce",
+          "sample": "",
+          "lineNumber": 101,
+          "columnNumber": 16
+        }
+      ],
+      "console": [
+        {
+          "type": "error",
+          "text": "Applying inline style violates the following Content Security Policy directive 'style-src 'self' 'nonce-<random>''. Either the 'unsafe-inline' keyword, a hash ('sha256-h3ky8rMynS/Aqko9wSEY3DYOB6uvqs9vjelacJFgpwE='), or a nonce ('nonce-<random>') is required to enable inline execution. The action has been blocked."
+        },
+        {
+          "type": "error",
+          "text": "Applying inline style violates the following Content Security Policy directive 'style-src 'self' 'nonce-<random>''. Either the 'unsafe-inline' keyword, a hash ('sha256-+f3POBJI8UJTXpzoFvjRqjENehkQYo0jHtkqBi6X3Tc='), or a nonce ('nonce-<random>') is required to enable inline execution. The action has been blocked."
+        },
+        {
+          "type": "error",
+          "text": "Applying inline style violates the following Content Security Policy directive 'style-src 'self' 'nonce-<random>''. Either the 'unsafe-inline' keyword, a hash ('sha256-ygrPl6dzp8p2Ii/eUvGUptgXmWesugyqs4PfCs6EmJY='), or a nonce ('nonce-<random>') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked."
+        },
+        {
+          "type": "error",
+          "text": "Applying inline style violates the following Content Security Policy directive 'style-src 'self' 'nonce-<random>''. Either the 'unsafe-inline' keyword, a hash ('sha256-q4nrXcWXT1m0aLOWuR+TKF6VAj19q7bH5GvtUMO2/IA='), or a nonce ('nonce-<random>') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked."
+        }
+      ],
+      "pageErrors": [],
+      "requests": [
+        "/nonce",
+        "/probe.css",
+        "/probe.mjs",
+        "/probe-shadow.css"
+      ]
+    }
+  ],
+  "selfCheck": {
+    "ok": true,
+    "problems": []
+  }
+}

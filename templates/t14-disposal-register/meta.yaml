@@ -1,0 +1,335 @@
+id: BOLDAY-T14-V1
+code: t14
+version: 1
+slug: disposal-register
+name: Disposal Register
+status: draft
+regime: dpdp-2023
+regimeFrom: 2027-05-13
+reviewedOn: null
+languages:
+  - en
+orientation: landscape
+footerName: Retention and Disposal Register
+footerMark: sheet
+fields:
+  - key: row1.date
+    label: Date
+    kind: text
+    max: 16
+    required: false
+  - key: row1.file
+    label: File ID
+    kind: text
+    max: 14
+    required: false
+  - key: row1.what
+    label: What was destroyed
+    kind: text
+    max: 30
+    required: false
+  - key: row1.reason
+    label: Reason
+    kind: text
+    max: 10
+    required: false
+  - key: row1.kept
+    label: Kept back (law + until)
+    kind: text
+    max: 30
+    required: false
+  - key: row1.method
+    label: Method
+    kind: text
+    max: 30
+    required: false
+  - key: row1.done
+    label: Done by
+    kind: text
+    max: 16
+    required: false
+  - key: row1.approved
+    label: Approved by
+    kind: text
+    max: 16
+    required: false
+  - key: row2.date
+    label: Date
+    kind: text
+    max: 16
+    required: false
+  - key: row2.file
+    label: File ID
+    kind: text
+    max: 14
+    required: false
+  - key: row2.what
+    label: What was destroyed
+    kind: text
+    max: 30
+    required: false
+  - key: row2.reason
+    label: Reason
+    kind: text
+    max: 10
+    required: false
+  - key: row2.kept
+    label: Kept back (law + until)
+    kind: text
+    max: 30
+    required: false
+  - key: row2.method
+    label: Method
+    kind: text
+    max: 30
+    required: false
+  - key: row2.done
+    label: Done by
+    kind: text
+    max: 16
+    required: false
+  - key: row2.approved
+    label: Approved by
+    kind: text
+    max: 16
+    required: false
+  - key: row3.date
+    label: Date
+    kind: text
+    max: 16
+    required: false
+  - key: row3.file
+    label: File ID
+    kind: text
+    max: 14
+    required: false
+  - key: row3.what
+    label: What was destroyed
+    kind: text
+    max: 30
+    required: false
+  - key: row3.reason
+    label: Reason
+    kind: text
+    max: 10
+    required: false
+  - key: row3.kept
+    label: Kept back (law + until)
+    kind: text
+    max: 30
+    required: false
+  - key: row3.method
+    label: Method
+    kind: text
+    max: 30
+    required: false
+  - key: row3.done
+    label: Done by
+    kind: text
+    max: 16
+    required: false
+  - key: row3.approved
+    label: Approved by
+    kind: text
+    max: 16
+    required: false
+  - key: row4.date
+    label: Date
+    kind: text
+    max: 16
+    required: false
+  - key: row4.file
+    label: File ID
+    kind: text
+    max: 14
+    required: false
+  - key: row4.what
+    label: What was destroyed
+    kind: text
+    max: 30
+    required: false
+  - key: row4.reason
+    label: Reason
+    kind: text
+    max: 10
+    required: false
+  - key: row4.kept
+    label: Kept back (law + until)
+    kind: text
+    max: 30
+    required: false
+  - key: row4.method
+    label: Method
+    kind: text
+    max: 30
+    required: false
+  - key: row4.done
+    label: Done by
+    kind: text
+    max: 16
+    required: false
+  - key: row4.approved
+    label: Approved by
+    kind: text
+    max: 16
+    required: false
+  - key: row5.date
+    label: Date
+    kind: text
+    max: 16
+    required: false
+  - key: row5.file
+    label: File ID
+    kind: text
+    max: 14
+    required: false
+  - key: row5.what
+    label: What was destroyed
+    kind: text
+    max: 30
+    required: false
+  - key: row5.reason
+    label: Reason
+    kind: text
+    max: 10
+    required: false
+  - key: row5.kept
+    label: Kept back (law + until)
+    kind: text
+    max: 30
+    required: false
+  - key: row5.method
+    label: Method
+    kind: text
+    max: 30
+    required: false
+  - key: row5.done
+    label: Done by
+    kind: text
+    max: 16
+    required: false
+  - key: row5.approved
+    label: Approved by
+    kind: text
+    max: 16
+    required: false
+  - key: row6.date
+    label: Date
+    kind: text
+    max: 16
+    required: false
+  - key: row6.file
+    label: File ID
+    kind: text
+    max: 14
+    required: false
+  - key: row6.what
+    label: What was destroyed
+    kind: text
+    max: 30
+    required: false
+  - key: row6.reason
+    label: Reason
+    kind: text
+    max: 10
+    required: false
+  - key: row6.kept
+    label: Kept back (law + until)
+    kind: text
+    max: 30
+    required: false
+  - key: row6.method
+    label: Method
+    kind: text
+    max: 30
+    required: false
+  - key: row6.done
+    label: Done by
+    kind: text
+    max: 16
+    required: false
+  - key: row6.approved
+    label: Approved by
+    kind: text
+    max: 16
+    required: false
+  - key: row7.date
+    label: Date
+    kind: text
+    max: 16
+    required: false
+  - key: row7.file
+    label: File ID
+    kind: text
+    max: 14
+    required: false
+  - key: row7.what
+    label: What was destroyed
+    kind: text
+    max: 30
+    required: false
+  - key: row7.reason
+    label: Reason
+    kind: text
+    max: 10
+    required: false
+  - key: row7.kept
+    label: Kept back (law + until)
+    kind: text
+    max: 30
+    required: false
+  - key: row7.method
+    label: Method
+    kind: text
+    max: 30
+    required: false
+  - key: row7.done
+    label: Done by
+    kind: text
+    max: 16
+    required: false
+  - key: row7.approved
+    label: Approved by
+    kind: text
+    max: 16
+    required: false
+  - key: row8.date
+    label: Date
+    kind: text
+    max: 16
+    required: false
+  - key: row8.file
+    label: File ID
+    kind: text
+    max: 14
+    required: false
+  - key: row8.what
+    label: What was destroyed
+    kind: text
+    max: 30
+    required: false
+  - key: row8.reason
+    label: Reason
+    kind: text
+    max: 10
+    required: false
+  - key: row8.kept
+    label: Kept back (law + until)
+    kind: text
+    max: 30
+    required: false
+  - key: row8.method
+    label: Method
+    kind: text
+    max: 30
+    required: false
+  - key: row8.done
+    label: Done by
+    kind: text
+    max: 16
+    required: false
+  - key: row8.approved
+    label: Approved by
+    kind: text
+    max: 16
+    required: false

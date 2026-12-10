@@ -1,0 +1,166 @@
+{
+  "comment": "SHA-256 of each template file; see tools/check-template-pins.mjs",
+  "templates": {
+    "cnb-consent-notice": {
+      "id": "BOLDAY-CNB-V4",
+      "files": {
+        "body.en.md": "e58e09f74c52fdee121a7d577a452a9b235de347ebdb13ffc7aa0002832f5596",
+        "meta.yaml": "81b80ed9b52755762dbaec2720c46940a6aecbb858ea35f70321ad0c48e0cbbe"
+      }
+    },
+    "t01-personal-data-inventory": {
+      "id": "BOLDAY-T01-V1",
+      "files": {
+        "body.en.md": "b6922627426ee934b416e65aec8c2c6550e97f9498b2bad7b5bf80dbed6bc275",
+        "meta.yaml": "395d979f58505c1d1fca2a611e45bc076c35a476aea201e1c95b54bbe58e8ce6"
+      }
+    },
+    "t02p-counter-poster": {
+      "id": "BOLDAY-T02P-V1",
+      "files": {
+        "body.en.md": "0520a287401a412c8623685aaf168e06b6ec2563ea6c7ded49458b99b8730b8d",
+        "meta.yaml": "7707e6d0ca8404bae2e809d12b15e62caaa37c5361852f56887cb4ea7a2909ae"
+      }
+    },
+    "t03-optional-consent-form": {
+      "id": "BOLDAY-T03-V1",
+      "files": {
+        "body.en.md": "ff5587261927f2e8017e0ab036cdb04b127b270771a52840f7eccf716e73bab0",
+        "meta.yaml": "54e408d7d5cac3b63297a1e357d39e2e25c9ba2488ad3fd5daf282a8942f9c3f"
+      }
+    },
+    "t04-parent-or-guardian-consent": {
+      "id": "BOLDAY-T04-V1",
+      "files": {
+        "body.en.md": "1b29f44a644abdb541fe683696e5c211571ca7061175ddef7cccf6a9b0467020",
+        "meta.yaml": "c2249eb8a397cceeb152e2b1cfa0a44cf9bd964fb78273dfa428e15a0ad99981"
+      }
+    },
+    "t04b-lawful-guardian-consent": {
+      "id": "BOLDAY-T04B-V1",
+      "files": {
+        "body.en.md": "1902e241f5fc82101de52594f83de027d429eae7dafd5a498dbf8184ffccd1b8",
+        "meta.yaml": "3f74d45b1cea0d2d793418228ec991d3728f67450e537f0c6e292f7a16f95756"
+      }
+    },
+    "t05-notice-to-existing-clients": {
+      "id": "BOLDAY-T05-V1",
+      "files": {
+        "body.en.md": "1c8c87598faac649257958bd39a726f7061fbffeb83384c57ba5652217b143d4",
+        "meta.yaml": "f3df1d6312d163f057001922c0885c1cc24a6255a840023154eef5c90595430b"
+      }
+    },
+    "t06-data-protection-annexure": {
+      "id": "BOLDAY-T06-V1",
+      "files": {
+        "body.en.md": "0926a51b980da8a681329cb77787daec378390ad91f0521fce9a4d191d0d02bf",
+        "meta.yaml": "c95baec59049c481d9dd4f4b1295020eb87f17b43887fc898ab5a30a663a4b23"
+      }
+    },
+    "t06a-vendor-register": {
+      "id": "BOLDAY-T06A-V1",
+      "files": {
+        "body.en.md": "7e5ec4fdf2542fa0553dc95389ab95bce4f8d435fa8ac500048ffbc2814d919d",
+        "meta.yaml": "630194c233ea975e535db2654114ff20d6ad67b75c2798e744af92ec3b9e663e"
+      }
+    },
+    "t07-customer-request-form": {
+      "id": "BOLDAY-T07-V1",
+      "files": {
+        "body.en.md": "3b2638a6235bac2f7fe476f300e3373384bc59d138e5c0334bcbd32fa2c99976",
+        "meta.yaml": "cfa86e97eedd364b0da62371dd36ea1a7c24d1306e710ad3d3dbc1983526e325"
+      }
+    },
+    "t08-reply-to-access-request": {
+      "id": "BOLDAY-T08-V1",
+      "files": {
+        "body.en.md": "2ea7933b59a83ef25e8f2fbf6cb624a739311ac94f15d37234646919c9598c4a",
+        "meta.yaml": "454ea5a6c78523b5c97735ee9a14356466f1836026968d70fe9445d9746ca307"
+      }
+    },
+    "t10-erasure-checklist": {
+      "id": "BOLDAY-T10-V1",
+      "files": {
+        "body.en.md": "fbe585287dd71b718ac1c49296b85f0e82e22cb8beacf54896bc869368c74a94",
+        "meta.yaml": "7060d0bdf11cc50c7c6236697a3b3e75c7f192c7f7bf733088c4525f59dec138"
+      }
+    },
+    "t10a-correction-checklist": {
+      "id": "BOLDAY-T10A-V1",
+      "files": {
+        "body.en.md": "44bb9495649e1514a02f32aef9572c6ce4cfd9b02a7cce83dbb00b082940e6f9",
+        "meta.yaml": "972f54ef947f620e3bcb3d4c254a91fc38238f3db47ce415cbe22132f076fbfe"
+      }
+    },
+    "t12-nomination-form": {
+      "id": "BOLDAY-T12-V1",
+      "files": {
+        "body.en.md": "ba8c8a6232b01df3df29cd7a4f512d391f2287477b7ea94272ccd56bc73c81e4",
+        "meta.yaml": "6b89d2c7fb01fdb97aafc3b7b0dfa67a386010f79af28eb4416bbda5262fcd4d"
+      }
+    },
+    "t13-retention-schedule": {
+      "id": "BOLDAY-T13-V1",
+      "files": {
+        "body.en.md": "2f242acaac4d3d109eb239f26b6754ea88898aa93ff9978553cfa730840fc14b",
+        "meta.yaml": "1883c778d2ac37af1b0f7a3628cff695602d5a089de3d37111efde162fcf248e"
+      }
+    },
+    "t14-disposal-register": {
+      "id": "BOLDAY-T14-V1",
+      "files": {
+        "body.en.md": "0cb27abccaa6b0553f4323b3029ea7913329e125e5ba5706f41a34d541d7edc2",
+        "meta.yaml": "d3ccfa8e632b26a21b0e03da87708cfce61d699fd29a331970747ca41d8841a7"
+      }
+    },
+    "t15-complaint-decision-slip": {
+      "id": "BOLDAY-T15-V1",
+      "files": {
+        "body.en.md": "64dbad84ca99a7df3c2881c3248bf8c6a05f5ac23c57c9f8f03b11b0879726a1",
+        "meta.yaml": "d11583d5bf2a68229385aa9a056e6c41feba03930319adfbbd0bcb127b49c151"
+      }
+    },
+    "t15a-requests-and-complaints-log": {
+      "id": "BOLDAY-T15A-V1",
+      "files": {
+        "body.en.md": "1acd69f539aac8f9a2d470378eb043365e51f8ab35c76f694112400f94a432eb",
+        "meta.yaml": "80fafd8b88e0741357fe743a6b00688c5feb969ad44ed0e7b11a954c3d7ceace"
+      }
+    },
+    "t16-breach-notice-to-customers": {
+      "id": "BOLDAY-T16-V1",
+      "files": {
+        "body.en.md": "55e3ae329caef5e1a4921c9b84420ef7fe4862871e13097908d554ca8639c0d9",
+        "meta.yaml": "9ccc25fe93bb8beea26c624be011b8e901dae58892fa47664a63adb1232ea23e"
+      }
+    },
+    "t17-breach-report-to-board": {
+      "id": "BOLDAY-T17-V1",
+      "files": {
+        "body.en.md": "fa3ff54b7408ec89f47838885ef0da9e35037a74f35caf923b6f0cee7f6be598",
+        "meta.yaml": "598f4509e6e09485a883d19b1962087ed9e75b008317f99132fcce98eb049477"
+      }
+    },
+    "ta-weekend-data-check": {
+      "id": "BOLDAY-TA-V1",
+      "files": {
+        "body.en.md": "435cc1c0f99566b69b8414bf24398dc8d787889fbb91f510239b08df7f792706",
+        "meta.yaml": "9e85b6b82a45f5790e0c54816eba14a2af59acc1f6de3b647885f7d6a89b755e"
+      }
+    },
+    "td1-complaint-to-a-business": {
+      "id": "BOLDAY-TD1-V1",
+      "files": {
+        "body.en.md": "f65a4f6c1b584fd5172d40e82e3ded04c2c7f7cb515d8c6f8f6372e9097443c4",
+        "meta.yaml": "525e983f54f874b19a60a769c689c61b78c79ae36be70e9d15ff44a3e7c1958a"
+      }
+    },
+    "td3-request-to-a-business": {
+      "id": "BOLDAY-TD3-V1",
+      "files": {
+        "body.en.md": "d302a6b80eb33439679557d44353ce91fc7a73784ece984bfa319be7261f2aa9",
+        "meta.yaml": "828fd0770dd85c31d7a0c98311c9c143694920beb2d3ba38409d28c0f19f0c6e"
+      }
+    }
+  }
+}

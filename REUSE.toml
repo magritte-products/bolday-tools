@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 Magritte Technologies Private Limited
+# SPDX-License-Identifier: MIT
+#
+# Licence of the files that cannot carry a header of their own. Every other file carries its own SPDX header
+# (tools/check-spdx-headers.mjs checks code, docs and configuration), so a file without one fails `reuse lint`.
+# When more than one annotation matches a path, the last one wins.
+
+version = 1
+
+# JSON (no comments), plain-text fixture data, synthetic template fixtures in the strict template formats, and the
+# planted files of the header check (which must have no header of their own): MIT.
+[[annotations]]
+path = [
+  "**/*.json",
+  "tools/fixtures/dco/messages.txt",
+  "tools/fixtures/pins/templates/**",
+  "tools/fixtures/validate-templates/templates/**",
+  "tests/fixtures/draft-line/templates/**",
+  "tools/fixtures/spdx-headers/**",
+]
+SPDX-FileCopyrightText = "2026 Magritte Technologies Private Limited"
+SPDX-License-Identifier = "MIT"
+
+# Template text (meta.yaml and body.*.md take no comments): CC BY 4.0. The completeness fixtures are copies of it.
+[[annotations]]
+path = ["templates/**", "tools/fixtures/completeness/templates/**"]
+SPDX-FileCopyrightText = "2026 Magritte Technologies Private Limited"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# The Bolday wordmark is a trademark, not licensed under MIT or CC BY 4.0. See TRADEMARKS.md.
+[[annotations]]
+path = "assets/bolday-wordmark.svg"
+SPDX-FileCopyrightText = "2026 Magritte Technologies Private Limited"
+SPDX-License-Identifier = "LicenseRef-Bolday-Trademark"

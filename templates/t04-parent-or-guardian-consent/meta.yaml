@@ -1,0 +1,83 @@
+id: BOLDAY-T04-V1
+code: t04
+version: 1
+slug: parent-or-guardian-consent
+name: Parent or Guardian Consent
+status: draft
+regime: dpdp-2023
+regimeFrom: 2027-05-13
+reviewedOn: null
+languages:
+  - en
+orientation: portrait
+fields:
+  - key: business.name
+    label: Business name
+    kind: text
+    max: 41
+    required: true
+  - key: business.contact
+    label: Business phone or email
+    kind: contact
+    required: true
+  - key: use.records
+    label: Admission, attendance, fees and exam records
+    kind: tick
+    required: false
+  - key: use.travel
+    label: Travel booking and visa application
+    kind: tick
+    required: false
+  - key: use.health
+    label: Health check-up or diagnostic test
+    kind: tick
+    required: false
+  - key: use.other
+    label: Other
+    kind: tick
+    required: false
+  - key: use.otherWhat
+    label: The other use
+    kind: text
+    max: 38
+    required: false
+  - key: child.first
+    label: 'Child: first name'
+    kind: text
+    max: 65
+    required: false
+    pair: child.last
+    person: true
+  - key: child.last
+    label: 'Child: last name'
+    kind: text
+    max: 65
+    required: false
+    pair: child.first
+    person: true
+  - key: child.born
+    label: "Child's date of birth"
+    kind: date
+    minYear: 1900
+    required: false
+    person: true
+  - key: parent.first
+    label: 'Parent or guardian: first name'
+    kind: text
+    max: 65
+    required: false
+    pair: parent.last
+    person: true
+  - key: parent.last
+    label: 'Parent or guardian: last name'
+    kind: text
+    max: 65
+    required: false
+    pair: parent.first
+    person: true
+  - key: parent.contact
+    label: "Parent or guardian's mobile and email"
+    kind: text
+    max: 65
+    required: false
+    person: true

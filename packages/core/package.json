@@ -1,0 +1,45 @@
+{
+  "name": "@bolday/tools-core",
+  "version": "0.1.0",
+  "description": "Template parsing, validation and rendering to a plain document model for the Bolday consent notice and print templates. Pure functions that run in the browser or in Node.",
+  "keywords": [
+    "consent-notice",
+    "templates",
+    "document-model",
+    "india"
+  ],
+  "homepage": "https://bolday.in/tools/consent-notice-builder",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/magritte-products/bolday-tools.git",
+    "directory": "packages/core"
+  },
+  "license": "MIT",
+  "author": "Magritte Technologies Private Limited",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.js",
+    "./yaml": "./src/yaml.js",
+    "./meta": "./src/meta.js",
+    "./body": "./src/body.js",
+    "./render": "./src/render.js",
+    "./validate": "./src/validate.js",
+    "./dates": "./src/dates.js",
+    "./i18n": "./src/i18n.js",
+    "./footer": "./src/footer.js",
+    "./consent-notice": "./src/consent-notice.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}

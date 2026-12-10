@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Magritte Technologies Private Limited
+# SPDX-License-Identifier: MIT
+#
+# Fixture-only digests (check-internal-refs.mjs --fixture): synthetic values planted in tools/fixtures/internal-refs.
+# 000000000000 and api.example.invalid.
+289dd1017e3fca0011b39e67ef53ae3c0950ff9e3a5b9a99642893c2542dd0eb cloud-account
+90049bb25da048b76f1695ec81913f5804682ae265f6f4b10ff504f7c4334294 internal-host

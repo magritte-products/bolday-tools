@@ -1,0 +1,140 @@
+id: BOLDAY-TD3-V1
+code: td3
+version: 1
+slug: request-to-a-business
+name: Request to a Business
+status: draft
+regime: dpdp-2023
+regimeFrom: 2027-05-13
+reviewedOn: null
+languages:
+  - en
+orientation: portrait
+fields:
+  - key: to
+    label: Business name
+    kind: text
+    max: 39
+    required: false
+  - key: privacy
+    label: Their privacy contact (if you know it)
+    kind: text
+    max: 39
+    required: false
+  - key: name.first
+    label: 'Your name: first name'
+    kind: text
+    max: 39
+    required: false
+    pair: name.last
+    person: true
+  - key: name.last
+    label: 'Your name: last name'
+    kind: text
+    max: 39
+    required: false
+    pair: name.first
+    person: true
+  - key: client
+    label: Client ID or registered mobile
+    kind: text
+    max: 39
+    required: false
+    person: true
+  - key: email
+    label: Your email
+    kind: email
+    required: false
+    person: true
+  - key: ask1
+    label: Tell me what data you hold about me, and who you have shared it with
+    kind: tick
+    required: false
+    person: true
+  - key: ask2
+    label: Correct or update my data
+    kind: tick
+    required: false
+    person: true
+  - key: ask3
+    label: Delete my data
+    kind: tick
+    required: false
+    person: true
+  - key: ask4
+    label: Stop using my data
+    kind: tick
+    required: false
+    person: true
+  - key: row1.was
+    label: What is wrong
+    kind: text
+    max: 67
+    required: false
+    person: true
+  - key: row1.now
+    label: What it should be
+    kind: text
+    max: 67
+    required: false
+    person: true
+  - key: row2.was
+    label: What is wrong
+    kind: text
+    max: 67
+    required: false
+    person: true
+  - key: row2.now
+    label: What it should be
+    kind: text
+    max: 67
+    required: false
+    person: true
+  - key: row3.was
+    label: What is wrong
+    kind: text
+    max: 67
+    required: false
+    person: true
+  - key: row3.now
+    label: What it should be
+    kind: text
+    max: 67
+    required: false
+    person: true
+  - key: row4.was
+    label: What is wrong
+    kind: text
+    max: 67
+    required: false
+    person: true
+  - key: row4.now
+    label: What it should be
+    kind: text
+    max: 67
+    required: false
+    person: true
+  - key: row5.was
+    label: What is wrong
+    kind: text
+    max: 67
+    required: false
+    person: true
+  - key: row5.now
+    label: What it should be
+    kind: text
+    max: 67
+    required: false
+    person: true
+  - key: delete.what
+    label: Which data? (leave blank for all of it)
+    kind: text
+    max: 41
+    required: false
+    person: true
+  - key: stop.what
+    label: Stop using my data for
+    kind: text
+    max: 41
+    required: false
+    person: true

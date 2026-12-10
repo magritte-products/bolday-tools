@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Magritte Technologies Private Limited
+# SPDX-License-Identifier: MIT
+#
+# gitleaks configuration for tools/check-secrets.sh: the default rules, plus one narrow exception.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Template field names (key: business.name) in meta.yaml, which the generic rule reads as a key"
+regexTarget = "line"
+regexes = ['''^\s*(?:- )?key: [a-z][A-Za-z0-9]*(?:\.[A-Za-z0-9]+)*\s*$''']

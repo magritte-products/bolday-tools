@@ -1,0 +1,186 @@
+# SPDX-FileCopyrightText: 2026 Magritte Technologies Private Limited
+# SPDX-License-Identifier: MIT
+#
+# Continuous integration. Uses no third-party actions at all (not even actions/checkout): every step is a shell
+# command on the runner, so there is no action to pin. Tools come from pinned versions:
+#   Node      NODE_VERSION from nodejs.org, verified against the pinned NODE_SHA256 (tools/install-node.sh);
+#             22 or later, as the packages' engines field requires
+#   reuse     5.0.2 and its dependencies from PyPI, installed in a virtual environment from
+#             tools/ci/requirements-reuse.txt with --require-hashes (every file's SHA-256 is pinned)
+#   gitleaks  a pinned release tarball, verified against a pinned SHA-256 (GITLEAKS_SHA256 below). Until that
+#             hash is filled in, gitleaks is not installed and the secrets step FAILS the job on purpose.
+#   Playwright 1.63.0 from npm, installed with `npm ci` from tools/ci/package-lock.json (integrity-checked), with
+#             Chromium, Firefox and WebKit; the browsers themselves are downloaded by Playwright's own installer
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  NODE_VERSION: "22.23.5"
+  # SHA-256 of node-v${NODE_VERSION}-linux-x64.tar.xz, as listed in nodejs.org/dist/v${NODE_VERSION}/SHASUMS256.txt.
+  NODE_SHA256: "cdeb8670a0c81f51b4dc4ac61919f9b1ad917b304bf8221eb939570663d240f8"
+  GITLEAKS_VERSION: "8.30.1"
+  # SHA-256 of gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz from the gitleaks release page. Must be filled in by a
+  # maintainer after checking it against the release's checksums file. Empty means: do not install (job fails).
+  GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+
+jobs:
+  test:
+    name: checks, unit and browser tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out (git, no actions)
+        env:
+          TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
+          git init -q .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          # The token goes in a per-command header only; it is never written to .git/config.
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          echo "::add-mask::$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          want="${HEAD_SHA:-$GITHUB_SHA}"
+          git -c "http.https://github.com/.extraheader=$auth" fetch -q --no-tags --depth=50 origin "$want" ${BASE_SHA:+"$BASE_SHA"}
+          git checkout -q --detach "$want"
+          git log -1 --format='checked out %H %s'
+
+      - name: Node ${{ env.NODE_VERSION }} (pinned tarball, SHA-256 verified)
+        run: bash tools/install-node.sh
+
+      - name: Install reuse (hash-pinned, tools/ci/requirements-reuse.txt)
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/reuse-venv"
+          "$RUNNER_TEMP/reuse-venv/bin/pip" install --disable-pip-version-check --require-hashes --no-deps -r tools/ci/requirements-reuse.txt
+          echo "$RUNNER_TEMP/reuse-venv/bin" >> "$GITHUB_PATH"
+
+      - name: Install gitleaks ${{ env.GITLEAKS_VERSION }} (only with a pinned SHA-256)
+        run: |
+          set -euo pipefail
+          if [ -z "${GITLEAKS_SHA256}" ]; then
+            echo "::warning::GITLEAKS_SHA256 is not pinned in ci.yml, so gitleaks is not installed; the secrets step will fail."
+            exit 0
+          fi
+          tarball="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$tarball" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${tarball}"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/$tarball" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/gitleaks"
+          tar -xzf "$RUNNER_TEMP/$tarball" -C "$RUNNER_TEMP/gitleaks" gitleaks
+          echo "$RUNNER_TEMP/gitleaks" >> "$GITHUB_PATH"
+
+      - name: Install Playwright and its browsers (npm ci from the lockfile in tools/ci)
+        run: |
+          set -euo pipefail
+          ci_dir="$RUNNER_TEMP/ci-npm"
+          mkdir -p "$ci_dir"
+          cp tools/ci/package.json tools/ci/package-lock.json "$ci_dir/"
+          npm ci --prefix "$ci_dir" --ignore-scripts --no-fund --no-audit
+          # Installed outside the checkout (reuse lint and the other checks scan the tree). The tests resolve 'playwright'
+          # through NODE_PATH; the CLI is the locked one, so npx cannot fetch another.
+          echo "NODE_PATH=$ci_dir/node_modules" >> "$GITHUB_ENV"
+          "$ci_dir/node_modules/.bin/playwright" --version
+          "$ci_dir/node_modules/.bin/playwright" install --with-deps chromium firefox webkit
+
+      - name: Build
+        run: npm run build
+
+      - name: Secrets scan (gitleaks must be present)
+        run: |
+          set -euo pipefail
+          if ! command -v gitleaks >/dev/null; then
+            echo "::error::gitleaks is not installed (GITLEAKS_SHA256 not pinned in .github/workflows/ci.yml). Failing rather than skipping."
+            exit 1
+          fi
+          gitleaks version
+          bash tools/check-secrets.sh
+
+      - name: Commit range for the sign-off check (full history, so no range is cut at a shallow boundary)
+        # Runs even after an earlier step failed (e.g. the unpinned secrets scan), so every check reports.
+        if: ${{ !cancelled() }}
+        env:
+          TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          echo "::add-mask::$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
+            git -c "http.https://github.com/.extraheader=$auth" fetch -q --no-tags --unshallow origin "${HEAD_SHA:-$GITHUB_SHA}" ${BASE_SHA:+"$BASE_SHA"}
+          fi
+          if [ "$EVENT" = "pull_request" ]; then
+            range="${BASE_SHA}..${HEAD_SHA}"
+          elif [ -n "${BEFORE:-}" ] && [ "${BEFORE}" != "0000000000000000000000000000000000000000" ] \
+               && git cat-file -e "${BEFORE}^{commit}" 2>/dev/null && git merge-base --is-ancestor "${BEFORE}" "${GITHUB_SHA}"; then
+            range="${BEFORE}..${GITHUB_SHA}"
+          else
+            # First push, a force push, or a before commit that is not an ancestor: every commit of the branch.
+            range="${GITHUB_SHA}"
+          fi
+          echo "DCO_RANGE=$range" >> "$GITHUB_ENV"
+          echo "sign-off range: $range ($(git rev-list --count "$range") commits)"
+
+      - name: Internal-reference lists from repository secrets (absent on fork pull requests; generic shapes still run)
+        # Runs even after an earlier step failed (e.g. the unpinned secrets scan), so every check reports.
+        if: ${{ !cancelled() }}
+        env:
+          IR_PATTERNS: ${{ secrets.INTERNAL_REF_PATTERNS }}
+          IR_DIGESTS: ${{ secrets.INTERNAL_REF_DIGESTS }}
+        run: |
+          set -euo pipefail
+          if [ -n "${IR_PATTERNS}" ]; then printf '%s\n' "${IR_PATTERNS}" > "$RUNNER_TEMP/ir-patterns.txt"; echo "INTERNAL_REF_EXTRA=$RUNNER_TEMP/ir-patterns.txt" >> "$GITHUB_ENV"; fi
+          if [ -n "${IR_DIGESTS}" ]; then printf '%s\n' "${IR_DIGESTS}" > "$RUNNER_TEMP/ir-digests.txt"; echo "INTERNAL_REF_DIGESTS=$RUNNER_TEMP/ir-digests.txt" >> "$GITHUB_ENV"; fi
+
+      - name: Repository checks (claims, internal refs, REUSE, DCO, secrets, templates) and the pack contents
+        # Runs even after an earlier step failed (e.g. the unpinned secrets scan), so every check reports.
+        if: ${{ !cancelled() }}
+        run: npm run check
+
+      - name: Unit tests
+        # Runs even after an earlier step failed (e.g. the unpinned secrets scan), so every check reports.
+        if: ${{ !cancelled() }}
+        run: npm run test:unit
+
+      - name: Test register, all three engines
+        # Runs even after an earlier step failed (e.g. the unpinned secrets scan), so every check reports.
+        if: ${{ !cancelled() }}
+        run: node tests/run.mjs --engines=chromium,firefox,webkit
+
+      - name: CSP probe, all three engines (prints the table; uploads nothing)
+        # Runs even after an earlier step failed (e.g. the unpinned secrets scan), so every check reports.
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          node tests/csp-probe.mjs --engines=chromium,firefox,webkit --require-all --out="$RUNNER_TEMP/csp-probe"
+
+      - name: Pack dry run (no tests, tools or fixtures in either package)
+        # Runs even after an earlier step failed (e.g. the unpinned secrets scan), so every check reports.
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          for p in packages/core packages/elements; do
+            echo "== $p"
+            (cd "$p" && npm pack --dry-run)
+          done
+          node tools/check-pack.mjs

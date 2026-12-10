@@ -1,0 +1,53 @@
+id: BOLDAY-T03-V1
+code: t03
+version: 1
+slug: optional-consent-form
+name: Optional Consent Form
+status: draft
+regime: dpdp-2023
+regimeFrom: 2027-05-13
+reviewedOn: null
+languages:
+  - en
+orientation: portrait
+footerName: Optional Consent Form with Counterfoil
+fields:
+  - key: business.name
+    label: Business name
+    kind: text
+    max: 36
+    required: true
+  - key: business.contact
+    label: Business phone or email
+    kind: contact
+    required: true
+  - key: notice.ref
+    label: Purpose notice ref. (T02)
+    kind: text
+    max: 26
+    required: false
+  - key: photo.where
+    label: Where you may use a photograph or testimonial
+    kind: text
+    max: 36
+    required: false
+  - key: other
+    label: Another extra
+    kind: text
+    max: 65
+    required: false
+  - key: withdraw.how
+    label: Withdraw at any time by
+    kind: text
+    max: 29
+    required: true
+  - key: withdraw.contact
+    label: Contact for a change of mind
+    kind: text
+    max: 37
+    required: true
+  - key: withdraw.days
+    label: We will stop within (days)
+    kind: days
+    maxDays: 90
+    required: true

@@ -1,0 +1,6 @@
+{
+  "engine": "webkit",
+  "status": "not available locally",
+  "reason": "browserType.launch: Executable doesn't exist at /opt/pw-browsers/webkit-2359/pw_run.sh",
+  "measuredAt": "2026-12-03T15:29:19.024Z"
+}

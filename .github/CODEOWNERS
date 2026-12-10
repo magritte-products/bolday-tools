@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Magritte Technologies Private Limited
+# SPDX-License-Identifier: MIT
+#
+# Every change needs a maintainer's review. Template text changes only through maintainers.
+*                 @magritte-products/bolday-maintainers
+/templates/       @magritte-products/bolday-maintainers
+/LICENSE          @magritte-products/bolday-maintainers
+/LICENSES/        @magritte-products/bolday-maintainers
+/REUSE.toml       @magritte-products/bolday-maintainers
+/TRADEMARKS.md    @magritte-products/bolday-maintainers
+/.github/         @magritte-products/bolday-maintainers

@@ -1,0 +1,117 @@
+id: BOLDAY-T10-V1
+code: t10
+version: 1
+slug: erasure-checklist
+name: Erasure Checklist
+status: draft
+regime: dpdp-2023
+regimeFrom: 2027-05-13
+reviewedOn: null
+languages:
+  - en
+orientation: portrait
+fields:
+  - key: request.no
+    label: Request number
+    kind: text
+    max: 26
+    required: false
+  - key: customer.id
+    label: Customer / client ID
+    kind: text
+    max: 26
+    required: false
+    person: true
+  - key: received
+    label: Date received
+    kind: date
+    minYear: 2000
+    required: false
+  - key: handler.first
+    label: 'Handled by: first name'
+    kind: text
+    max: 26
+    required: false
+    pair: handler.last
+  - key: handler.last
+    label: 'Handled by: last name'
+    kind: text
+    max: 26
+    required: false
+    pair: handler.first
+  - key: deleted1
+    label: 'Office PC: deleted or shredded on'
+    kind: text
+    max: 28
+    required: false
+  - key: deleted2
+    label: 'Cloud drive: deleted or shredded on'
+    kind: text
+    max: 28
+    required: false
+  - key: deleted3
+    label: 'Email: deleted or shredded on'
+    kind: text
+    max: 28
+    required: false
+  - key: deleted4
+    label: 'Office WhatsApp phone: deleted or shredded on'
+    kind: text
+    max: 28
+    required: false
+  - key: deleted5
+    label: 'Paper file and photocopies: deleted or shredded on'
+    kind: text
+    max: 28
+    required: false
+  - key: deleted6
+    label: 'Vendors: deleted or shredded on'
+    kind: text
+    max: 28
+    required: false
+  - key: deleted7
+    label: 'Other place: deleted or shredded on'
+    kind: text
+    max: 28
+    required: false
+  - key: other.where
+    label: 'Other place: where'
+    kind: text
+    max: 14
+    required: false
+  - key: keep.record
+    label: Record we must keep
+    kind: text
+    max: 53
+    required: false
+  - key: keep.law
+    label: Law or reason
+    kind: text
+    max: 53
+    required: false
+  - key: keep.until
+    label: Keep until
+    kind: text
+    max: 21
+    required: false
+  - key: done1
+    label: Everything else deleted or shredded, and logged in the Disposal Register (T14)
+    kind: tick
+    required: false
+  - key: done2
+    label: Vendors told to delete, and written confirmation received
+    kind: tick
+    required: false
+  - key: done3
+    label: Records we must keep moved to a locked, read-only archive and used for nothing else
+    kind: tick
+    required: false
+  - key: done4
+    label: Decision slip (T15) sent to the customer
+    kind: tick
+    required: false
+  - key: slip.sent
+    label: Decision slip sent on
+    kind: text
+    max: 11
+    required: false

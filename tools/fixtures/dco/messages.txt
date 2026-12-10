@@ -1,0 +1,11 @@
+Add the watermark element
+
+Signed-off-by: Ada Example <ada@example.org>
+--- commit ---
+Fix a typo in the README
+
+This commit is the planted failure: it has no sign-off line.
+--- commit ---
+Tidy the build script
+
+Signed-off-by: Ada Example <ada@example.org>

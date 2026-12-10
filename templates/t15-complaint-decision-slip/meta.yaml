@@ -1,0 +1,113 @@
+id: BOLDAY-T15-V1
+code: t15
+version: 1
+slug: complaint-decision-slip
+name: Complaint and Request Decision Slip
+status: draft
+regime: dpdp-2023
+regimeFrom: 2027-05-13
+reviewedOn: null
+languages:
+  - en
+orientation: portrait
+fields:
+  - key: business.name
+    label: Business name
+    kind: text
+    max: 41
+    required: true
+  - key: business.contact
+    label: Business phone or email
+    kind: contact
+    required: true
+  - key: ref
+    label: Reference number
+    kind: text
+    max: 86
+    required: false
+  - key: received
+    label: Received on
+    kind: date
+    minYear: 2000
+    required: false
+  - key: from.first
+    label: 'From: first name'
+    kind: text
+    max: 20
+    required: false
+    pair: from.last
+    person: true
+  - key: from.last
+    label: 'From: last name'
+    kind: text
+    max: 20
+    required: false
+    pair: from.first
+    person: true
+  - key: from.client
+    label: 'From: client ID'
+    kind: text
+    max: 26
+    required: false
+    person: true
+  - key: about
+    label: About
+    kind: choice
+    required: false
+    options:
+      - value: access
+        label: Access
+      - value: correction
+        label: Correction
+      - value: erasure
+        label: Erasure
+      - value: withdrawal
+        label: Withdrawal
+      - value: messages
+        label: Unwanted messages
+      - value: leak
+        label: Possible leak
+      - value: other
+        label: Other
+  - key: reply.by
+    label: We will reply by
+    kind: date
+    minYear: 2000
+    required: false
+  - key: decided
+    label: Decision date
+    kind: date
+    minYear: 2000
+    required: false
+  - key: outcome
+    label: Outcome
+    kind: choice
+    required: false
+    options:
+      - value: full
+        label: Done in full
+      - value: part
+        label: Done in part
+      - value: none
+        label: Not done
+  - key: did
+    label: What we did
+    kind: text
+    max: 259
+    long: true
+    required: false
+    person: true
+  - key: kept
+    label: What we kept, and why
+    kind: text
+    max: 259
+    long: true
+    required: false
+    person: true
+  - key: why
+    label: If we did not act, why
+    kind: text
+    max: 259
+    long: true
+    required: false
+    person: true

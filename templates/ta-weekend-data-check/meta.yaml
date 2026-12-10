@@ -1,0 +1,152 @@
+id: BOLDAY-TA-V1
+code: ta
+version: 1
+slug: weekend-data-check
+name: Weekend Data Check
+status: draft
+regime: dpdp-2023
+regimeFrom: 2027-05-13
+reviewedOn: null
+languages:
+  - en
+orientation: portrait
+fields:
+  - key: audit.date
+    label: Date of audit
+    kind: date
+    minYear: 2000
+    required: false
+  - key: auditor.first
+    label: 'Audited by: first name'
+    kind: text
+    max: 26
+    required: false
+    pair: auditor.last
+  - key: auditor.last
+    label: 'Audited by: last name'
+    kind: text
+    max: 26
+    required: false
+    pair: auditor.first
+  - key: branch
+    label: Branch or office
+    kind: text
+    max: 26
+    required: false
+  - key: action1
+    label: 'Check 1: action needed'
+    kind: text
+    max: 29
+    required: false
+  - key: action2
+    label: 'Check 2: action needed'
+    kind: text
+    max: 29
+    required: false
+  - key: action3
+    label: 'Check 3: action needed'
+    kind: text
+    max: 29
+    required: false
+  - key: action4
+    label: 'Check 4: action needed'
+    kind: text
+    max: 29
+    required: false
+  - key: action5
+    label: 'Check 5: action needed'
+    kind: text
+    max: 29
+    required: false
+  - key: action6
+    label: 'Check 6: action needed'
+    kind: text
+    max: 29
+    required: false
+  - key: action7
+    label: 'Check 7: action needed'
+    kind: text
+    max: 29
+    required: false
+  - key: action8
+    label: 'Check 8: action needed'
+    kind: text
+    max: 29
+    required: false
+  - key: action9
+    label: 'Check 9: action needed'
+    kind: text
+    max: 29
+    required: false
+  - key: action10
+    label: 'Check 10: action needed'
+    kind: text
+    max: 29
+    required: false
+  - key: action11
+    label: 'Check 11: action needed'
+    kind: text
+    max: 29
+    required: false
+  - key: action12
+    label: 'Check 12: action needed'
+    kind: text
+    max: 29
+    required: false
+  - key: action13
+    label: 'Check 13: action needed'
+    kind: text
+    max: 29
+    required: false
+  - key: action14
+    label: 'Check 14: action needed'
+    kind: text
+    max: 29
+    required: false
+  - key: action15
+    label: 'Check 15: action needed'
+    kind: text
+    max: 29
+    required: false
+  - key: action16
+    label: 'Check 16: action needed'
+    kind: text
+    max: 29
+    required: false
+  - key: action17
+    label: 'Check 17: action needed'
+    kind: text
+    max: 29
+    required: false
+  - key: action18
+    label: 'Check 18: action needed'
+    kind: text
+    max: 29
+    required: false
+  - key: action19
+    label: 'Check 19: action needed'
+    kind: text
+    max: 29
+    required: false
+  - key: action20
+    label: 'Check 20: action needed'
+    kind: text
+    max: 29
+    required: false
+  - key: actions.first
+    label: 'Actions assigned to: first name'
+    kind: text
+    max: 61
+    required: false
+    pair: actions.last
+  - key: actions.last
+    label: 'Actions assigned to: last name'
+    kind: text
+    max: 61
+    required: false
+    pair: actions.first
+  - key: actions.due
+    label: Due by
+    kind: date
+    minYear: 2000
+    required: false

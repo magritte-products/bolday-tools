@@ -1,0 +1,215 @@
+id: BOLDAY-T06A-V1
+code: t06a
+version: 1
+slug: vendor-register
+name: Vendor Register
+status: draft
+regime: dpdp-2023
+regimeFrom: 2027-05-13
+reviewedOn: null
+languages:
+  - en
+orientation: landscape
+footerName: Who Gets Our Customers’ Details (vendor register)
+footerMark: sheet
+fields:
+  - key: row1.name
+    label: Name and phone
+    kind: text
+    max: 21
+    required: false
+  - key: row1.job
+    label: What they do for us
+    kind: text
+    max: 21
+    required: false
+  - key: row1.details
+    label: Which customer details they get
+    kind: text
+    max: 21
+    required: false
+  - key: row1.forUs
+    label: Doing a job for us?
+    kind: text
+    max: 21
+    required: false
+  - key: row1.where
+    label: Where they keep it
+    kind: text
+    max: 21
+    required: false
+  - key: row1.signed
+    label: T06 signed on
+    kind: text
+    max: 17
+    required: false
+  - key: row1.checked
+    label: Last checked on
+    kind: text
+    max: 17
+    required: false
+  - key: row1.over
+    label: 'Job over: data returned or deleted on'
+    kind: text
+    max: 24
+    required: false
+  - key: row2.name
+    label: Name and phone
+    kind: text
+    max: 21
+    required: false
+  - key: row2.job
+    label: What they do for us
+    kind: text
+    max: 21
+    required: false
+  - key: row2.details
+    label: Which customer details they get
+    kind: text
+    max: 21
+    required: false
+  - key: row2.forUs
+    label: Doing a job for us?
+    kind: text
+    max: 21
+    required: false
+  - key: row2.where
+    label: Where they keep it
+    kind: text
+    max: 21
+    required: false
+  - key: row2.signed
+    label: T06 signed on
+    kind: text
+    max: 17
+    required: false
+  - key: row2.checked
+    label: Last checked on
+    kind: text
+    max: 17
+    required: false
+  - key: row2.over
+    label: 'Job over: data returned or deleted on'
+    kind: text
+    max: 24
+    required: false
+  - key: row3.name
+    label: Name and phone
+    kind: text
+    max: 21
+    required: false
+  - key: row3.job
+    label: What they do for us
+    kind: text
+    max: 21
+    required: false
+  - key: row3.details
+    label: Which customer details they get
+    kind: text
+    max: 21
+    required: false
+  - key: row3.forUs
+    label: Doing a job for us?
+    kind: text
+    max: 21
+    required: false
+  - key: row3.where
+    label: Where they keep it
+    kind: text
+    max: 21
+    required: false
+  - key: row3.signed
+    label: T06 signed on
+    kind: text
+    max: 17
+    required: false
+  - key: row3.checked
+    label: Last checked on
+    kind: text
+    max: 17
+    required: false
+  - key: row3.over
+    label: 'Job over: data returned or deleted on'
+    kind: text
+    max: 24
+    required: false
+  - key: row4.name
+    label: Name and phone
+    kind: text
+    max: 21
+    required: false
+  - key: row4.job
+    label: What they do for us
+    kind: text
+    max: 21
+    required: false
+  - key: row4.details
+    label: Which customer details they get
+    kind: text
+    max: 21
+    required: false
+  - key: row4.forUs
+    label: Doing a job for us?
+    kind: text
+    max: 21
+    required: false
+  - key: row4.where
+    label: Where they keep it
+    kind: text
+    max: 21
+    required: false
+  - key: row4.signed
+    label: T06 signed on
+    kind: text
+    max: 17
+    required: false
+  - key: row4.checked
+    label: Last checked on
+    kind: text
+    max: 17
+    required: false
+  - key: row4.over
+    label: 'Job over: data returned or deleted on'
+    kind: text
+    max: 24
+    required: false
+  - key: row5.name
+    label: Name and phone
+    kind: text
+    max: 21
+    required: false
+  - key: row5.job
+    label: What they do for us
+    kind: text
+    max: 21
+    required: false
+  - key: row5.details
+    label: Which customer details they get
+    kind: text
+    max: 21
+    required: false
+  - key: row5.forUs
+    label: Doing a job for us?
+    kind: text
+    max: 21
+    required: false
+  - key: row5.where
+    label: Where they keep it
+    kind: text
+    max: 21
+    required: false
+  - key: row5.signed
+    label: T06 signed on
+    kind: text
+    max: 17
+    required: false
+  - key: row5.checked
+    label: Last checked on
+    kind: text
+    max: 17
+    required: false
+  - key: row5.over
+    label: 'Job over: data returned or deleted on'
+    kind: text
+    max: 24
+    required: false

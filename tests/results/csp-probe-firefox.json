@@ -1,0 +1,6 @@
+{
+  "engine": "firefox",
+  "status": "not available locally",
+  "reason": "browserType.launch: Executable doesn't exist at /opt/pw-browsers/firefox-1543/firefox/firefox",
+  "measuredAt": "2026-12-03T15:29:19.023Z"
+}

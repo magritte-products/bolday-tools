@@ -1,0 +1,12 @@
+{
+  "comment": "Planted failure for check-template-pins: body.en.md had one phrase changed after it was pinned.",
+  "templates": {
+    "x01-pin-fixture": {
+      "id": "BOLDAY-X01-V1",
+      "files": {
+        "body.en.md": "5e006b0228d1edec6e92b71bdb1058e43e8edddc2b3c12c000a8fec1a7bb275d",
+        "meta.yaml": "024c088e48efad0453e3f2f62000ef9bc75bfb243ebd9963317c60118c5d1843"
+      }
+    }
+  }
+}

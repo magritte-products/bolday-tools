@@ -1,0 +1,9 @@
+Bolday trademarks
+
+The name "Bolday", the Bolday owl mark and the Bolday wordmark (including the file
+assets/bolday-wordmark.svg) are trademarks of Magritte Technologies Private Limited.
+
+They are not licensed under the MIT License or under the Creative Commons Attribution 4.0
+International Public License. Neither licence in this repository grants any right to use them.
+
+See TRADEMARKS.md for what you may and may not do with them.

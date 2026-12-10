@@ -1,0 +1,34 @@
+id: BOLDAY-T02P-V1
+code: t02p
+version: 1
+slug: counter-poster
+name: Counter Poster
+status: draft
+regime: dpdp-2023
+regimeFrom: 2027-05-13
+reviewedOn: null
+languages:
+  - en
+orientation: portrait
+fields:
+  - key: business.name
+    label: Business name
+    kind: text
+    max: 49
+    required: true
+  - key: contact.first
+    label: 'Contact person: first name'
+    kind: text
+    max: 17
+    required: true
+    pair: contact.last
+  - key: contact.last
+    label: 'Contact person: last name'
+    kind: text
+    max: 17
+    required: true
+    pair: contact.first
+  - key: contact.phone
+    label: Phone
+    kind: phone
+    required: true

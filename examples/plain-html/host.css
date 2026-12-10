@@ -1,0 +1,9 @@
+/* SPDX-FileCopyrightText: 2026 Magritte Technologies Private Limited */
+/* SPDX-License-Identifier: MIT */
+
+/* The host page's own styles. The elements bring their own and do not need any of these. */
+body { margin: 0; font-family: system-ui, sans-serif; color: #1f2933; background: #f7f7f5; }
+.host-header, .host-footer { padding: 16px 24px; background: #243b53; color: #fff; }
+.host-header h1 { margin: 0; font-size: 1.4rem; }
+main { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+main h2 { margin-top: 32px; }

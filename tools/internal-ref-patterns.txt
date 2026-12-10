@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 Magritte Technologies Private Limited
+# SPDX-License-Identifier: MIT
+#
+# Generic shapes of internal references that must not appear in any file of this repository
+# (tools/check-internal-refs.mjs). One JavaScript regular expression per line; blank lines and lines starting
+# with # are ignored. A leading (?i) makes the pattern case-insensitive. This file and tools/fixtures/ are not
+# scanned.
+#
+# Specific values (account IDs, hosts, names) are never written here, not even as digests: CI supplies them
+# from repository secrets through $INTERNAL_REF_EXTRA and $INTERNAL_REF_DIGESTS.
+
+# Issue tracker keys
+\b(?:BOL|OP|WIS)-\d+\b
+(?i)\bjira\b
+# Test, contract and document IDs
+\bW-\d+\b
+\b(?:TRAFFIC|CNSEND|VCT)-
+\b(?:RFC|DH|DS|DB|ADR)-[A-Z]?\d+\b
+# Other repositories and non-public hosts of the product domain (the public site is bolday.in or www.bolday.in)
+(?i)\bmonorepo\s+#\d+
+(?i)\b(?!www\.)[a-z0-9-]+\.bolday\.in\b
+# Assistants and their instructions
+(?i)\bclaude\b
+\bCodex\b
+(?i)\bagent\s+prompts?\b
+# Pull request references: "PR #12", "pull request #12", or "#12" inside a comment
+(?i)\b(?:PR|pull request|merge request)s?\s*#\d+
+(?://|/\*|<!--|^\s*\*|^\s*#[^#\n]*?\s).*?(?<![\w&#])#\d{1,4}\b
+# Internal chat and wiki tools
+(?i)\bslack\b
+(?i)\bconfluence\b

@@ -1,0 +1,149 @@
+id: BOLDAY-T13-V1
+code: t13
+version: 1
+slug: retention-schedule
+name: Retention Schedule
+status: draft
+regime: dpdp-2023
+regimeFrom: 2027-05-13
+reviewedOn: null
+languages:
+  - en
+orientation: landscape
+fields:
+  - key: business.name
+    label: Business name
+    kind: text
+    max: 41
+    required: true
+  - key: business.contact
+    label: Business phone or email
+    kind: contact
+    required: true
+  - key: row1.what
+    label: Type of record
+    kind: text
+    max: 30
+    required: false
+  - key: row1.why
+    label: Why we hold it
+    kind: text
+    max: 30
+    required: false
+  - key: row1.basis
+    label: Legal basis for keeping it
+    kind: text
+    max: 30
+    required: false
+  - key: row1.keep
+    label: Keep for
+    kind: text
+    max: 22
+    required: false
+  - key: row1.from
+    label: Counted from
+    kind: text
+    max: 22
+    required: false
+  - key: row1.then
+    label: Then
+    kind: text
+    max: 17
+    required: false
+  - key: row1.owner
+    label: Owner
+    kind: text
+    max: 17
+    required: false
+  - key: row2.what
+    label: Type of record
+    kind: text
+    max: 30
+    required: false
+  - key: row2.why
+    label: Why we hold it
+    kind: text
+    max: 30
+    required: false
+  - key: row2.basis
+    label: Legal basis for keeping it
+    kind: text
+    max: 30
+    required: false
+  - key: row2.keep
+    label: Keep for
+    kind: text
+    max: 22
+    required: false
+  - key: row2.from
+    label: Counted from
+    kind: text
+    max: 22
+    required: false
+  - key: row2.then
+    label: Then
+    kind: text
+    max: 17
+    required: false
+  - key: row2.owner
+    label: Owner
+    kind: text
+    max: 17
+    required: false
+  - key: row3.what
+    label: Type of record
+    kind: text
+    max: 30
+    required: false
+  - key: row3.why
+    label: Why we hold it
+    kind: text
+    max: 30
+    required: false
+  - key: row3.basis
+    label: Legal basis for keeping it
+    kind: text
+    max: 30
+    required: false
+  - key: row3.keep
+    label: Keep for
+    kind: text
+    max: 22
+    required: false
+  - key: row3.from
+    label: Counted from
+    kind: text
+    max: 22
+    required: false
+  - key: row3.then
+    label: Then
+    kind: text
+    max: 17
+    required: false
+  - key: row3.owner
+    label: Owner
+    kind: text
+    max: 17
+    required: false
+  - key: approved.first
+    label: 'Approved by: first name'
+    kind: text
+    max: 16
+    required: false
+    pair: approved.last
+  - key: approved.last
+    label: 'Approved by: last name'
+    kind: text
+    max: 16
+    required: false
+    pair: approved.first
+  - key: approved.on
+    label: Date approved
+    kind: date
+    minYear: 2000
+    required: false
+  - key: review.by
+    label: Review by
+    kind: date
+    minYear: 2000
+    required: false

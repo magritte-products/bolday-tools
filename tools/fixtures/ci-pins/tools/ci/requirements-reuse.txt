@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Magritte Technologies Private Limited
+# SPDX-License-Identifier: MIT
+#
+# Planted failure for tools/check-ci-pins.mjs: the second requirement has lost its hash.
+attrs==1.0.0 \
+    --hash=sha256:0000000000000000000000000000000000000000000000000000000000000000
+binaryornot==2.0.0

@@ -1,0 +1,129 @@
+id: BOLDAY-T10A-V1
+code: t10a
+version: 1
+slug: correction-checklist
+name: Correction Checklist
+status: draft
+regime: dpdp-2023
+regimeFrom: 2027-05-13
+reviewedOn: null
+languages:
+  - en
+orientation: portrait
+fields:
+  - key: request.no
+    label: Request number
+    kind: text
+    max: 26
+    required: false
+  - key: customer.id
+    label: Customer / client ID
+    kind: text
+    max: 26
+    required: false
+    person: true
+  - key: received
+    label: Date received
+    kind: date
+    minYear: 2000
+    required: false
+  - key: handler.first
+    label: 'Handled by: first name'
+    kind: text
+    max: 26
+    required: false
+    pair: handler.last
+  - key: handler.last
+    label: 'Handled by: last name'
+    kind: text
+    max: 26
+    required: false
+    pair: handler.first
+  - key: row1.was
+    label: What was wrong
+    kind: text
+    max: 67
+    required: false
+  - key: row1.now
+    label: What it is now
+    kind: text
+    max: 67
+    required: false
+  - key: row2.was
+    label: What was wrong
+    kind: text
+    max: 67
+    required: false
+  - key: row2.now
+    label: What it is now
+    kind: text
+    max: 67
+    required: false
+  - key: row3.was
+    label: What was wrong
+    kind: text
+    max: 67
+    required: false
+  - key: row3.now
+    label: What it is now
+    kind: text
+    max: 67
+    required: false
+  - key: row4.was
+    label: What was wrong
+    kind: text
+    max: 67
+    required: false
+  - key: row4.now
+    label: What it is now
+    kind: text
+    max: 67
+    required: false
+  - key: row5.was
+    label: What was wrong
+    kind: text
+    max: 67
+    required: false
+  - key: row5.now
+    label: What it is now
+    kind: text
+    max: 67
+    required: false
+  - key: copy1
+    label: Change made in our main records
+    kind: tick
+    required: false
+  - key: main.where
+    label: 'Main records: where'
+    kind: text
+    max: 26
+    required: false
+  - key: copy2
+    label: 'Change made in every copy: PC folder, cloud, email, paper file, WhatsApp phone'
+    kind: tick
+    required: false
+  - key: copy3
+    label: Vendors told to make the same change (Section 8(3) where they rely on it)
+    kind: tick
+    required: false
+  - key: told
+    label: Customer told the change is done
+    kind: tick
+    required: false
+  - key: told.on
+    label: Customer told on
+    kind: date
+    minYear: 2000
+    required: false
+  - key: done.first
+    label: 'Done by: first name'
+    kind: text
+    max: 65
+    required: false
+    pair: done.last
+  - key: done.last
+    label: 'Done by: last name'
+    kind: text
+    max: 65
+    required: false
+    pair: done.first

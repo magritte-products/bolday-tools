@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Magritte Technologies Private Limited
+# SPDX-License-Identifier: MIT
+#
+# Planted failure for tools/check-ci-pins.mjs: unpinned installs.
+name: planted
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: pip install reuse
+      - run: npm install -g playwright
+      - run: npm ci
+      - run: npx playwright install

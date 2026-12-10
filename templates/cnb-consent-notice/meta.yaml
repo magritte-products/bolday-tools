@@ -1,0 +1,163 @@
+id: BOLDAY-CNB-V4
+code: cnb
+version: 4
+slug: consent-notice-builder
+name: Purpose Notice and Consent Form
+status: draft
+regime: dpdp-2023
+regimeFrom: 2027-05-13
+reviewedOn: null
+languages:
+  - en
+orientation: portrait
+derive: consent-notice
+computed:
+  - date
+  - expiry
+  - aadhaar
+  - business.contactLine
+  - business.addressLine
+  - officer.contactLine
+  - officer.addressLine
+  - customer.contactLine
+fields:
+  - key: business.name
+    label: Business name
+    kind: text
+    max: 120
+    required: true
+  - key: business.email
+    label: Business email
+    kind: email
+    required: false
+  - key: business.phone
+    label: Business phone
+    kind: phone
+    required: false
+  - key: business.address1
+    label: Address line 1
+    kind: text
+    max: 120
+    required: false
+  - key: business.address2
+    label: Address line 2
+    kind: text
+    max: 120
+    required: false
+  - key: business.city
+    label: City
+    kind: text
+    max: 60
+    required: false
+  - key: business.state
+    label: State or union territory
+    kind: text
+    max: 60
+    required: false
+  - key: business.pin
+    label: PIN code
+    kind: text
+    max: 6
+    required: false
+  - key: identifiers
+    label: Business identifiers
+    kind: list
+    required: false
+    max: 5
+    fields:
+      - key: type
+        label: Identifier type
+        kind: choice
+        required: true
+        options:
+          - value: GSTIN
+            label: GSTIN
+          - value: UDYAM
+            label: Udyam
+          - value: PAN
+            label: PAN
+          - value: CIN
+            label: CIN
+          - value: LLPIN
+            label: LLPIN
+      - key: value
+        label: Identifier
+        kind: text
+        max: 40
+        required: true
+  - key: purpose
+    label: Overall purpose
+    kind: text
+    max: 200
+    required: true
+  - key: documents
+    label: Documents
+    kind: list
+    required: true
+    max: 10
+    fields:
+      - key: name
+        label: Document
+        kind: text
+        max: 200
+        required: true
+      - key: purpose
+        label: Purpose for this document
+        kind: text
+        max: 200
+        required: true
+  - key: durationDays
+    label: Consent period
+    kind: choice
+    required: true
+    default: '30'
+    options:
+      - value: '7'
+        label: 7 days
+      - value: '14'
+        label: 14 days
+      - value: '30'
+        label: 30 days
+      - value: '60'
+        label: 60 days
+      - value: '90'
+        label: 90 days
+  - key: officer.sameAsBusiness
+    label: Grievance officer contact same as business
+    kind: tick
+    required: false
+    default: true
+  - key: officer.name
+    label: Grievance officer name
+    kind: text
+    max: 120
+    required: true
+  - key: officer.email
+    label: Grievance officer email
+    kind: email
+    required: false
+  - key: officer.phone
+    label: Grievance officer phone
+    kind: phone
+    required: false
+  - key: officer.address1
+    label: Officer address line 1
+    kind: text
+    max: 120
+    required: false
+  - key: customer.name
+    label: Customer name
+    kind: text
+    max: 120
+    required: false
+    person: true
+  - key: customer.email
+    label: Customer email
+    kind: email
+    required: false
+    person: true
+  - key: customer.phone
+    label: Customer phone
+    kind: phone
+    required: false
+    person: true

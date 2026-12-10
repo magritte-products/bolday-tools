@@ -1,0 +1,336 @@
+id: BOLDAY-T15A-V1
+code: t15a
+version: 1
+slug: requests-and-complaints-log
+name: Requests and Complaints Log
+status: draft
+regime: dpdp-2023
+regimeFrom: 2027-05-13
+reviewedOn: null
+languages:
+  - en
+orientation: landscape
+footerMark: sheet
+fields:
+  - key: row1.ref
+    label: Ref no.
+    kind: text
+    max: 12
+    required: false
+  - key: row1.received
+    label: Date received
+    kind: text
+    max: 17
+    required: false
+  - key: row1.from
+    label: From (client ID)
+    kind: text
+    max: 18
+    required: false
+    person: true
+  - key: row1.type
+    label: Type
+    kind: text
+    max: 8
+    required: false
+  - key: row1.identity
+    label: Identity checked by
+    kind: text
+    max: 26
+    required: false
+  - key: row1.due
+    label: Reply due
+    kind: text
+    max: 17
+    required: false
+  - key: row1.answered
+    label: Date answered
+    kind: text
+    max: 17
+    required: false
+  - key: row1.outcome
+    label: Outcome
+    kind: text
+    max: 26
+    required: false
+  - key: row1.handler
+    label: Handled by
+    kind: text
+    max: 16
+    required: false
+  - key: row2.ref
+    label: Ref no.
+    kind: text
+    max: 12
+    required: false
+  - key: row2.received
+    label: Date received
+    kind: text
+    max: 17
+    required: false
+  - key: row2.from
+    label: From (client ID)
+    kind: text
+    max: 18
+    required: false
+    person: true
+  - key: row2.type
+    label: Type
+    kind: text
+    max: 8
+    required: false
+  - key: row2.identity
+    label: Identity checked by
+    kind: text
+    max: 26
+    required: false
+  - key: row2.due
+    label: Reply due
+    kind: text
+    max: 17
+    required: false
+  - key: row2.answered
+    label: Date answered
+    kind: text
+    max: 17
+    required: false
+  - key: row2.outcome
+    label: Outcome
+    kind: text
+    max: 26
+    required: false
+  - key: row2.handler
+    label: Handled by
+    kind: text
+    max: 16
+    required: false
+  - key: row3.ref
+    label: Ref no.
+    kind: text
+    max: 12
+    required: false
+  - key: row3.received
+    label: Date received
+    kind: text
+    max: 17
+    required: false
+  - key: row3.from
+    label: From (client ID)
+    kind: text
+    max: 18
+    required: false
+    person: true
+  - key: row3.type
+    label: Type
+    kind: text
+    max: 8
+    required: false
+  - key: row3.identity
+    label: Identity checked by
+    kind: text
+    max: 26
+    required: false
+  - key: row3.due
+    label: Reply due
+    kind: text
+    max: 17
+    required: false
+  - key: row3.answered
+    label: Date answered
+    kind: text
+    max: 17
+    required: false
+  - key: row3.outcome
+    label: Outcome
+    kind: text
+    max: 26
+    required: false
+  - key: row3.handler
+    label: Handled by
+    kind: text
+    max: 16
+    required: false
+  - key: row4.ref
+    label: Ref no.
+    kind: text
+    max: 12
+    required: false
+  - key: row4.received
+    label: Date received
+    kind: text
+    max: 17
+    required: false
+  - key: row4.from
+    label: From (client ID)
+    kind: text
+    max: 18
+    required: false
+    person: true
+  - key: row4.type
+    label: Type
+    kind: text
+    max: 8
+    required: false
+  - key: row4.identity
+    label: Identity checked by
+    kind: text
+    max: 26
+    required: false
+  - key: row4.due
+    label: Reply due
+    kind: text
+    max: 17
+    required: false
+  - key: row4.answered
+    label: Date answered
+    kind: text
+    max: 17
+    required: false
+  - key: row4.outcome
+    label: Outcome
+    kind: text
+    max: 26
+    required: false
+  - key: row4.handler
+    label: Handled by
+    kind: text
+    max: 16
+    required: false
+  - key: row5.ref
+    label: Ref no.
+    kind: text
+    max: 12
+    required: false
+  - key: row5.received
+    label: Date received
+    kind: text
+    max: 17
+    required: false
+  - key: row5.from
+    label: From (client ID)
+    kind: text
+    max: 18
+    required: false
+    person: true
+  - key: row5.type
+    label: Type
+    kind: text
+    max: 8
+    required: false
+  - key: row5.identity
+    label: Identity checked by
+    kind: text
+    max: 26
+    required: false
+  - key: row5.due
+    label: Reply due
+    kind: text
+    max: 17
+    required: false
+  - key: row5.answered
+    label: Date answered
+    kind: text
+    max: 17
+    required: false
+  - key: row5.outcome
+    label: Outcome
+    kind: text
+    max: 26
+    required: false
+  - key: row5.handler
+    label: Handled by
+    kind: text
+    max: 16
+    required: false
+  - key: row6.ref
+    label: Ref no.
+    kind: text
+    max: 12
+    required: false
+  - key: row6.received
+    label: Date received
+    kind: text
+    max: 17
+    required: false
+  - key: row6.from
+    label: From (client ID)
+    kind: text
+    max: 18
+    required: false
+    person: true
+  - key: row6.type
+    label: Type
+    kind: text
+    max: 8
+    required: false
+  - key: row6.identity
+    label: Identity checked by
+    kind: text
+    max: 26
+    required: false
+  - key: row6.due
+    label: Reply due
+    kind: text
+    max: 17
+    required: false
+  - key: row6.answered
+    label: Date answered
+    kind: text
+    max: 17
+    required: false
+  - key: row6.outcome
+    label: Outcome
+    kind: text
+    max: 26
+    required: false
+  - key: row6.handler
+    label: Handled by
+    kind: text
+    max: 16
+    required: false
+  - key: row7.ref
+    label: Ref no.
+    kind: text
+    max: 12
+    required: false
+  - key: row7.received
+    label: Date received
+    kind: text
+    max: 17
+    required: false
+  - key: row7.from
+    label: From (client ID)
+    kind: text
+    max: 18
+    required: false
+    person: true
+  - key: row7.type
+    label: Type
+    kind: text
+    max: 8
+    required: false
+  - key: row7.identity
+    label: Identity checked by
+    kind: text
+    max: 26
+    required: false
+  - key: row7.due
+    label: Reply due
+    kind: text
+    max: 17
+    required: false
+  - key: row7.answered
+    label: Date answered
+    kind: text
+    max: 17
+    required: false
+  - key: row7.outcome
+    label: Outcome
+    kind: text
+    max: 26
+    required: false
+  - key: row7.handler
+    label: Handled by
+    kind: text
+    max: 16
+    required: false

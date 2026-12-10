@@ -1,0 +1,45 @@
+{
+  "name": "@bolday/tools-elements",
+  "version": "0.1.0",
+  "description": "A consent notice builder and a document watermark tool as zero-dependency web components. Runs entirely in your visitor's browser.",
+  "keywords": [
+    "web-components",
+    "custom-elements",
+    "consent-notice",
+    "watermark",
+    "print",
+    "india"
+  ],
+  "homepage": "https://bolday.in/tools/consent-notice-builder",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/magritte-products/bolday-tools.git",
+    "directory": "packages/elements"
+  },
+  "license": "MIT AND CC-BY-4.0 AND LicenseRef-Bolday-Trademark",
+  "author": "Magritte Technologies Private Limited",
+  "type": "module",
+  "sideEffects": true,
+  "exports": {
+    "./consent-notice-builder.js": "./dist/consent-notice-builder.js",
+    "./watermark.js": "./dist/watermark.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSES",
+    "README.md",
+    "LICENSE",
+    "TRADEMARKS.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:browser": "node test/builder.smoke.mjs",
+    "sync-template": "node scripts/sync-cnb-template.mjs",
+    "prepack": "node ../../tools/build.mjs",
+    "build": "node ../../tools/build.mjs"
+  }
+}

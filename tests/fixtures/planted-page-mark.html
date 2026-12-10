@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 Magritte Technologies Private Limited -->
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Planted failure for the page mark test: the print example with the counter rule stripped from every stylesheet it adopts. This page must make its test fail. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>planted: planted-page-mark</title>
+<link rel="stylesheet" href="../../examples/plain-html/host.css">
+<script type="module" src="planted-page-mark.js"></script>
+</head>
+<body>
+<header class="host-header"><h1>Host page</h1><p>Your site's own header and navigation.</p></header>
+<main>
+<h2>Print template</h2>
+<div id="sheet"></div>
+<button id="print" type="button">Print</button>
+</main>
+</body>
+</html>

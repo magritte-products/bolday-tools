@@ -1,0 +1,110 @@
+id: BOLDAY-TD1-V1
+code: td1
+version: 1
+slug: complaint-to-a-business
+name: Complaint to a Business
+status: draft
+regime: dpdp-2023
+regimeFrom: 2027-05-13
+reviewedOn: null
+languages:
+  - en
+orientation: portrait
+fields:
+  - key: to
+    label: To (business name)
+    kind: text
+    max: 39
+    required: false
+  - key: privacy
+    label: Their privacy contact
+    kind: text
+    max: 39
+    required: false
+  - key: name.first
+    label: 'Your name: first name'
+    kind: text
+    max: 39
+    required: false
+    pair: name.last
+    person: true
+  - key: name.last
+    label: 'Your name: last name'
+    kind: text
+    max: 39
+    required: false
+    pair: name.first
+    person: true
+  - key: client
+    label: Client ID or mobile
+    kind: text
+    max: 39
+    required: false
+    person: true
+  - key: sent
+    label: Date sent
+    kind: date
+    minYear: 2000
+    required: false
+    person: true
+  - key: how
+    label: How sent
+    kind: text
+    max: 39
+    required: false
+    person: true
+  - key: what1
+    label: My request to see / correct / delete my data was not answered
+    kind: tick
+    required: false
+    person: true
+  - key: what2
+    label: I received messages I did not agree to
+    kind: tick
+    required: false
+    person: true
+  - key: what3
+    label: My data was shared without my knowledge
+    kind: tick
+    required: false
+    person: true
+  - key: what4
+    label: I believe my data was leaked
+    kind: tick
+    required: false
+    person: true
+  - key: what5
+    label: Something else
+    kind: tick
+    required: false
+    person: true
+  - key: details1
+    label: Details and dates, line 1
+    kind: text
+    max: 137
+    required: false
+    person: true
+  - key: details2
+    label: Details and dates, line 2
+    kind: text
+    max: 137
+    required: false
+    person: true
+  - key: details3
+    label: Details and dates, line 3
+    kind: text
+    max: 137
+    required: false
+    person: true
+  - key: want1
+    label: What I would like you to do, line 1
+    kind: text
+    max: 137
+    required: false
+    person: true
+  - key: want2
+    label: What I would like you to do, line 2
+    kind: text
+    max: 137
+    required: false
+    person: true

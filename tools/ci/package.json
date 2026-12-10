@@ -1,0 +1,10 @@
+{
+  "name": "bolday-tools-ci",
+  "private": true,
+  "description": "Pinned tooling for the CI and release workflows. Not published, not part of either package.",
+  "license": "MIT",
+  "dependencies": {
+    "npm": "11.6.2",
+    "playwright": "1.63.0"
+  }
+}

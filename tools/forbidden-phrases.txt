@@ -1,0 +1,82 @@
+# SPDX-FileCopyrightText: 2026 Magritte Technologies Private Limited
+# SPDX-License-Identifier: MIT
+#
+# Phrases that must not appear in public text: every Markdown file, the description and keywords of
+# every package.json, every string literal and comment of the shipped JavaScript (packages/*/src and
+# packages/*/dist), and the example pages. One phrase per line;
+# blank lines and lines starting with # are ignored. Matching is case-insensitive, with a word
+# boundary on the left only, so "recall" also catches "recalled". See tools/check-claims.mjs.
+#
+# Exceptions live in tools/allowed-phrases.txt and are removed from the text before matching.
+
+# Claims about how the tools protect data, or about legal standing.
+screenshot
+impossible
+blocked
+end-to-end
+zero-knowledge
+can't see your documents
+cannot see your documents
+compliant
+certified
+Consent Manager
+consent management
+recall
+unsee
+deleted everywhere
+military
+bank-grade
+unhackable
+100%
+Aadhaar verified
+DigiLocker verified
+digitally signed
+eSign
+group chat
+team chat
+trusted by
+processed only in India
+closed beta
+join beta
+an invite
+your invite
+beta invite
+request an invite
+invite contact
+free trial
+subject to approval
+
+# Phrases for the consent notice builder.
+India's only
+India's first
+consent artifact
+consent artefact
+DPDP-ready
+anonymous
+secure
+
+# Phrases for the watermark tool.
+anti-OCR
+anti OCR
+uncroppable
+tamper-evident
+tamper evident
+tamper-proof
+tamper proof
+proof
+verified
+verify
+cryptographic
+integrity
+UIDAI recommended
+recommended by UIDAI
+guaranteed
+
+# Poster lines never used.
+Your documents are safe with us
+We never share it
+
+# Further words never used in public text.
+compliance
+security guarantee
+guarantee

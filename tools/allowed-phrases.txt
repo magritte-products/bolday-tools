@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Magritte Technologies Private Limited
+# SPDX-License-Identifier: MIT
+#
+# Exact phrases removed from the text before tools/check-claims.mjs matches forbidden phrases.
+# Keep this list short; every entry needs a reason.
+
+# The only permitted use of "recall": a statement that something can't be undone.
+cannot be recalled
+# The HTML attributes of the pinned embed snippet in the README (an SRI hash and its CORS mode).
+integrity="sha384-
+an integrity hash
+crossorigin="anonymous"
+# "proof" in the print templates means a document shown as evidence (an ID or a bill), not a claim about the tools.
+Relationship proof seen
+proof of incapacity
+Proof attached

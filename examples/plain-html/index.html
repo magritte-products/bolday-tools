@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 Magritte Technologies Private Limited -->
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bolday tools: plain HTML example</title>
+<link rel="stylesheet" href="host.css">
+<!-- In your own page, load a pinned version with an integrity hash; see the package README. -->
+<script type="module" src="../../packages/elements/dist/consent-notice-builder.js"></script>
+<script type="module" src="../../packages/elements/dist/watermark.js"></script>
+</head>
+<body>
+<header class="host-header"><h1>Host page</h1><p>Your site's own header and navigation.</p></header>
+<main>
+<h2>Consent notice</h2>
+<bolday-consent-notice-builder id="builder" lang="en" attribution="on"></bolday-consent-notice-builder>
+<h2>Watermark</h2>
+<bolday-watermark id="watermark" lang="en"></bolday-watermark>
+</main>
+<footer class="host-footer">Host page footer</footer>
+</body>
+</html>

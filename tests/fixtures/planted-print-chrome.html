@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 Magritte Technologies Private Limited -->
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Planted failure for the browser tests: a copy of the builder that prints the host page as it is. This page must make its test fail. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>planted: planted-print-chrome</title>
+<link rel="stylesheet" href="../../examples/plain-html/host.css">
+<script type="module" src="../../packages/elements/dist/consent-notice-builder.js"></script>
+<script type="module" src="../../packages/elements/dist/watermark.js"></script>
+<script type="module" src="planted-print-chrome.js"></script>
+</head>
+<body>
+<header class="host-header"><h1>Host page</h1><p>Your site's own header and navigation.</p></header>
+<main>
+<h2>Consent notice</h2>
+<planted-consent-notice-builder id="builder" lang="en" attribution="on"></planted-consent-notice-builder>
+<h2>Watermark</h2>
+<bolday-watermark id="watermark" lang="en"></bolday-watermark>
+</main>
+<footer class="host-footer">Host page footer</footer>
+</body>
+</html>

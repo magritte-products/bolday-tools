@@ -1,0 +1,108 @@
+id: BOLDAY-T05-V1
+code: t05
+version: 1
+slug: notice-to-existing-clients
+name: Notice to Existing Clients
+status: draft
+regime: dpdp-2023
+regimeFrom: 2027-05-13
+reviewedOn: null
+languages:
+  - en
+orientation: portrait
+fields:
+  - key: business.name
+    label: Business name
+    kind: text
+    max: 41
+    required: true
+  - key: business.contact
+    label: Business phone or email
+    kind: contact
+    required: true
+  - key: date
+    label: Date
+    kind: date
+    minYear: 2000
+    required: false
+  - key: hold
+    label: What we hold
+    kind: text
+    max: 172
+    long: true
+    required: true
+  - key: why
+    label: Why we hold it
+    kind: text
+    max: 259
+    long: true
+    required: true
+  - key: deleted
+    label: What we have deleted
+    kind: text
+    max: 346
+    long: true
+    required: false
+  - key: keep
+    label: How long we keep the rest
+    kind: text
+    max: 346
+    long: true
+    required: true
+  - key: contact.first
+    label: 'Contact person: first name'
+    kind: text
+    max: 14
+    required: true
+    pair: contact.last
+  - key: contact.last
+    label: 'Contact person: last name'
+    kind: text
+    max: 14
+    required: true
+    pair: contact.first
+  - key: contact.phone
+    label: Phone
+    kind: phone
+    required: true
+  - key: contact.email
+    label: Email
+    kind: email
+    required: true
+  - key: signer.first
+    label: 'Signer: first name'
+    kind: text
+    max: 26
+    required: false
+    pair: signer.last
+  - key: signer.last
+    label: 'Signer: last name'
+    kind: text
+    max: 26
+    required: false
+    pair: signer.first
+  - key: signer.title
+    label: Designation of the signer
+    kind: text
+    max: 26
+    required: false
+  - key: client.first
+    label: 'Client: first name'
+    kind: text
+    max: 25
+    required: false
+    pair: client.last
+    person: true
+  - key: client.last
+    label: 'Client: last name'
+    kind: text
+    max: 25
+    required: false
+    pair: client.first
+    person: true
+  - key: client.id
+    label: Client ID
+    kind: text
+    max: 26
+    required: false
+    person: true

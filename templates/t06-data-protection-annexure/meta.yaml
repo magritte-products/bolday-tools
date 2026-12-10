@@ -1,0 +1,95 @@
+id: BOLDAY-T06-V1
+code: t06
+version: 1
+slug: data-protection-annexure
+name: Data Protection Annexure
+status: draft
+regime: dpdp-2023
+regimeFrom: 2027-05-13
+reviewedOn: null
+languages:
+  - en
+orientation: portrait
+fields:
+  - key: business.name
+    label: Business name
+    kind: text
+    max: 31
+    required: true
+  - key: breach.first
+    label: 'Breach contact: first name'
+    kind: text
+    max: 19
+    required: false
+    pair: breach.last
+  - key: breach.last
+    label: 'Breach contact: last name'
+    kind: text
+    max: 19
+    required: false
+    pair: breach.first
+  - key: breach.contact
+    label: Breach contact phone or email
+    kind: contact
+    required: false
+  - key: signer.first
+    label: 'Signing for the Business: first name'
+    kind: text
+    max: 20
+    required: false
+    pair: signer.last
+  - key: signer.last
+    label: 'Signing for the Business: last name'
+    kind: text
+    max: 20
+    required: false
+    pair: signer.first
+  - key: signer.title
+    label: 'Signing for the Business: designation'
+    kind: text
+    max: 20
+    required: false
+  - key: dated
+    label: Date of the agreement
+    kind: date
+    minYear: 2000
+    required: false
+    person: true
+  - key: vendor.name
+    label: Vendor name
+    kind: text
+    max: 31
+    required: false
+    person: true
+  - key: work
+    label: The work the vendor does
+    kind: text
+    max: 33
+    required: false
+    person: true
+  - key: data
+    label: Personal data the Vendor will handle
+    kind: text
+    max: 75
+    long: true
+    required: false
+    person: true
+  - key: purpose
+    label: Purpose
+    kind: text
+    max: 75
+    long: true
+    required: false
+    person: true
+  - key: subs
+    label: Approved sub-contractors
+    kind: text
+    max: 50
+    required: false
+    person: true
+  - key: ends
+    label: Agreement ends / review date
+    kind: text
+    max: 75
+    required: false
+    person: true

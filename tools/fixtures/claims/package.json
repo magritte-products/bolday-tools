@@ -1,0 +1,6 @@
+{
+  "name": "claims-fixture",
+  "private": true,
+  "description": "A planted failure: a secure consent widget.",
+  "keywords": ["consent", "Zero Knowledge", "zero-knowledge"]
+}

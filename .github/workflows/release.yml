@@ -1,0 +1,231 @@
+# SPDX-FileCopyrightText: 2026 Magritte Technologies Private Limited
+# SPDX-License-Identifier: MIT
+#
+# Release. Runs on a pushed tag v* or by hand (workflow_dispatch with the tag). Uses no third-party actions.
+#
+#   verify    checks out the tag, refuses an unsigned tag (git verify-tag against the maintainers' keys in
+#             .github/release-signers.asc or .github/allowed_signers), builds, runs every check and the full test
+#             register in Chromium, Firefox and WebKit
+#   dry-run   always runs `npm publish --dry-run` for both packages (publishes nothing)
+#   publish   npm trusted publishing (OIDC, no stored token) with provenance, then the template bundle and its
+#             SHA256SUMS on the GitHub Release. It runs ONLY when the repository variable
+#             BOLDAY_TOOLS_PUBLISH_ENABLED is 'true', and in the 'npm-release' environment, whose required
+#             reviewer is set in Settings > Environments > npm-release > Required reviewers. Until a maintainer
+#             sets that variable, nothing can be published from here.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing signed tag to release, e.g. v0.1.0"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.event.inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  TAG: ${{ github.event.inputs.tag || github.ref_name }}
+  NODE_VERSION: "22.23.5"
+  # See ci.yml: SHA-256 of node-v${NODE_VERSION}-linux-x64.tar.xz from nodejs.org's SHASUMS256.txt.
+  NODE_SHA256: "cdeb8670a0c81f51b4dc4ac61919f9b1ad917b304bf8221eb939570663d240f8"
+  GITLEAKS_VERSION: "8.30.1"
+  # See ci.yml: fill in after checking the gitleaks release's checksums file. Empty = not installed = checks fail.
+  GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+
+jobs:
+  verify:
+    name: signed tag, build, checks, tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out the tag (git, no actions)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          case "$TAG" in v[0-9]*) ;; *) echo "::error::not a release tag: $TAG"; exit 1 ;; esac
+          cd "$GITHUB_WORKSPACE"
+          git init -q .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          echo "::add-mask::$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git -c "http.https://github.com/.extraheader=$auth" fetch -q --depth=50 origin "+refs/tags/${TAG}:refs/tags/${TAG}"
+          git checkout -q --detach "refs/tags/${TAG}^{commit}"
+          git log -1 --format='checked out %H %s'
+
+      - name: Verify the tag is signed by a maintainer
+        run: |
+          set -euo pipefail
+          if [ "$(git cat-file -t "refs/tags/${TAG}")" != "tag" ]; then echo "::error::${TAG} is a lightweight tag; a signed annotated tag is required"; exit 1; fi
+          trusted=0
+          if [ -f .github/release-signers.asc ]; then gpg --batch --import .github/release-signers.asc; trusted=1; fi
+          if [ -f .github/allowed_signers ]; then git config gpg.ssh.allowedSignersFile .github/allowed_signers; trusted=1; fi
+          if [ "$trusted" -ne 1 ]; then echo "::error::no maintainer keys (.github/release-signers.asc or .github/allowed_signers): cannot verify ${TAG}"; exit 1; fi
+          git verify-tag --verbose "${TAG}"
+
+      - name: Tools (Node check, reuse, gitleaks, Playwright; reuse and npm packages from pinned lists)
+        run: |
+          set -euo pipefail
+          bash tools/install-node.sh
+          python3 -m venv "$RUNNER_TEMP/reuse-venv"
+          "$RUNNER_TEMP/reuse-venv/bin/pip" install --disable-pip-version-check --require-hashes --no-deps -r tools/ci/requirements-reuse.txt
+          echo "$RUNNER_TEMP/reuse-venv/bin" >> "$GITHUB_PATH"
+          if [ -n "${GITLEAKS_SHA256}" ]; then
+            tarball="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+            curl -fsSL -o "$RUNNER_TEMP/$tarball" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${tarball}"
+            echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/$tarball" | sha256sum -c -
+            mkdir -p "$RUNNER_TEMP/gitleaks"
+            tar -xzf "$RUNNER_TEMP/$tarball" -C "$RUNNER_TEMP/gitleaks" gitleaks
+            echo "$RUNNER_TEMP/gitleaks" >> "$GITHUB_PATH"
+          else
+            echo "::warning::GITLEAKS_SHA256 is not pinned; gitleaks is not installed and the secrets check will fail."
+          fi
+          ci_dir="$RUNNER_TEMP/ci-npm"
+          mkdir -p "$ci_dir"
+          cp tools/ci/package.json tools/ci/package-lock.json "$ci_dir/"
+          npm ci --prefix "$ci_dir" --ignore-scripts --no-fund --no-audit
+          echo "NODE_PATH=$ci_dir/node_modules" >> "$GITHUB_ENV"
+          "$ci_dir/node_modules/.bin/playwright" --version
+          "$ci_dir/node_modules/.bin/playwright" install --with-deps chromium firefox webkit
+
+      - name: Build (bundles and template bundle)
+        run: npm run build
+
+      - name: Internal-reference lists from repository secrets (required for a release)
+        env:
+          IR_PATTERNS: ${{ secrets.INTERNAL_REF_PATTERNS }}
+          IR_DIGESTS: ${{ secrets.INTERNAL_REF_DIGESTS }}
+        run: |
+          set -euo pipefail
+          if [ -z "${IR_PATTERNS}" ] || [ -z "${IR_DIGESTS}" ]; then echo "INTERNAL_REF_PATTERNS and INTERNAL_REF_DIGESTS secrets are required for a release" >&2; exit 1; fi
+          if [ -n "${IR_PATTERNS}" ]; then printf '%s\n' "${IR_PATTERNS}" > "$RUNNER_TEMP/ir-patterns.txt"; echo "INTERNAL_REF_EXTRA=$RUNNER_TEMP/ir-patterns.txt" >> "$GITHUB_ENV"; fi
+          if [ -n "${IR_DIGESTS}" ]; then printf '%s\n' "${IR_DIGESTS}" > "$RUNNER_TEMP/ir-digests.txt"; echo "INTERNAL_REF_DIGESTS=$RUNNER_TEMP/ir-digests.txt" >> "$GITHUB_ENV"; fi
+
+      - name: Checks (sign-off on the tagged commit) and pack contents
+        run: |
+          set -euo pipefail
+          command -v gitleaks >/dev/null || { echo "::error::gitleaks is not installed (GITLEAKS_SHA256 not pinned). Failing rather than skipping."; exit 1; }
+          DCO_RANGE="$(git rev-parse HEAD)^!" npm run check
+
+      - name: Unit tests and the test register in all three engines
+        run: |
+          set -euo pipefail
+          npm run test:unit
+          DCO_RANGE="$(git rev-parse HEAD)^!" node tests/run.mjs --engines=chromium,firefox,webkit
+
+      - name: Package versions match the tag
+        run: |
+          set -euo pipefail
+          for p in packages/core packages/elements; do
+            v="$(node -p "require('./$p/package.json').version")"
+            if [ "v$v" != "$TAG" ]; then echo "::error::$p is $v, tag is $TAG"; exit 1; fi
+          done
+
+  dry-run:
+    name: npm publish --dry-run (always)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the tag (git, no actions)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          case "$TAG" in v[0-9]*) ;; *) echo "::error::not a release tag: $TAG"; exit 1 ;; esac
+          cd "$GITHUB_WORKSPACE"
+          git init -q .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          echo "::add-mask::$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git -c "http.https://github.com/.extraheader=$auth" fetch -q --depth=50 origin "+refs/tags/${TAG}:refs/tags/${TAG}"
+          git checkout -q --detach "refs/tags/${TAG}^{commit}"
+          git log -1 --format='checked out %H %s'
+      - name: Node ${{ env.NODE_VERSION }} (pinned tarball, SHA-256 verified)
+        run: bash tools/install-node.sh
+      - name: npm from tools/ci/package-lock.json
+        run: |
+          set -euo pipefail
+          ci_dir="$RUNNER_TEMP/ci-npm"
+          mkdir -p "$ci_dir"
+          cp tools/ci/package.json tools/ci/package-lock.json "$ci_dir/"
+          npm ci --prefix "$ci_dir" --ignore-scripts --no-fund --no-audit
+          echo "$ci_dir/node_modules/.bin" >> "$GITHUB_PATH"
+          "$ci_dir/node_modules/.bin/npm" --version
+      - name: Dry run for both packages (publishes nothing)
+        run: |
+          set -euo pipefail
+          node tools/build.mjs
+          for p in packages/core packages/elements; do
+            echo "== $p"
+            (cd "$p" && npm publish --dry-run --access public)
+          done
+
+  publish:
+    name: publish to npm and attach the template bundle
+    needs: [verify, dry-run]
+    if: ${{ vars.BOLDAY_TOOLS_PUBLISH_ENABLED == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: npm-release
+    permissions:
+      id-token: write   # npm trusted publishing (OIDC) and provenance
+      contents: write   # gh release create/upload
+    steps:
+      - name: Check out the tag (git, no actions)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          case "$TAG" in v[0-9]*) ;; *) echo "::error::not a release tag: $TAG"; exit 1 ;; esac
+          cd "$GITHUB_WORKSPACE"
+          git init -q .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          echo "::add-mask::$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git -c "http.https://github.com/.extraheader=$auth" fetch -q --depth=50 origin "+refs/tags/${TAG}:refs/tags/${TAG}"
+          git checkout -q --detach "refs/tags/${TAG}^{commit}"
+          git log -1 --format='checked out %H %s'
+      - name: npm from tools/ci/package-lock.json (trusted publishing needs 11.5.1 or later)
+        run: |
+          set -euo pipefail
+          ci_dir="$RUNNER_TEMP/ci-npm"
+          mkdir -p "$ci_dir"
+          cp tools/ci/package.json tools/ci/package-lock.json "$ci_dir/"
+          npm ci --prefix "$ci_dir" --ignore-scripts --no-fund --no-audit
+          echo "$ci_dir/node_modules/.bin" >> "$GITHUB_PATH"
+          "$ci_dir/node_modules/.bin/npm" --version
+          npm config set registry https://registry.npmjs.org/
+      - name: Build
+        run: npm run build
+      - name: Publish both packages with provenance
+        run: |
+          set -euo pipefail
+          for p in packages/core packages/elements; do
+            (cd "$p" && npm publish --provenance --access public)
+          done
+      - name: Attach the template bundle and SHA256SUMS to the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          (cd dist && tar --sort=name --mtime='2026-01-01 00:00Z' --owner=0 --group=0 --numeric-owner -cf - templates | gzip -n > "bolday-templates-${TAG}.tar.gz")
+          (cd dist && sha256sum "bolday-templates-${TAG}.tar.gz" > "bolday-templates-${TAG}.tar.gz.sha256")
+          {
+            echo "Subresource integrity of the dist files:"
+            for f in packages/elements/dist/*.js; do echo "- $(basename "$f"): sha384-$(openssl dgst -sha384 -binary "$f" | openssl base64 -A)"; done
+          } > "$RUNNER_TEMP/notes.md"
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
+          gh release upload "$TAG" -R "$GITHUB_REPOSITORY" --clobber \
+            "dist/bolday-templates-${TAG}.tar.gz" "dist/bolday-templates-${TAG}.tar.gz.sha256" dist/templates/SHA256SUMS

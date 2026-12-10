@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Magritte Technologies Private Limited
+# SPDX-License-Identifier: MIT
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /tools/ci
+    schedule:
+      interval: weekly
+  - package-ecosystem: pip
+    directory: /tools/ci
+    schedule:
+      interval: weekly

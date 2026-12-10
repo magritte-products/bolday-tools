@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Magritte Technologies Private Limited
+# SPDX-License-Identifier: MIT
+node_modules/
+/dist/
+/packages/*/dist/
+*.tgz
+.DS_Store
+test-results/
+packages/elements/LICENSES/
+packages/elements/TRADEMARKS.md

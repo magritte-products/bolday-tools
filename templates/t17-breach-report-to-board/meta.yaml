@@ -1,0 +1,141 @@
+id: BOLDAY-T17-V1
+code: t17
+version: 1
+slug: breach-report-to-board
+name: Breach Report to the Data Protection Board
+status: draft
+regime: dpdp-2023
+regimeFrom: 2027-05-13
+reviewedOn: null
+languages:
+  - en
+orientation: portrait
+footerName: Breach Intimation to the Board
+fields:
+  - key: business.name
+    label: Business name
+    kind: text
+    max: 41
+    required: true
+  - key: business.contact
+    label: Business phone or email
+    kind: contact
+    required: true
+  - key: a.business
+    label: Business name and address
+    kind: text
+    max: 157
+    long: true
+    required: false
+  - key: a.contactFirst
+    label: 'Contact person: first name'
+    kind: text
+    max: 22
+    required: false
+    pair: a.contactLast
+  - key: a.contactLast
+    label: 'Contact person: last name'
+    kind: text
+    max: 22
+    required: false
+    pair: a.contactFirst
+  - key: a.contactPhone
+    label: 'Contact person: phone'
+    kind: phone
+    required: false
+  - key: a.contactEmail
+    label: 'Contact person: email'
+    kind: email
+    required: false
+  - key: a.happenedAt
+    label: Date and time the breach happened
+    kind: text
+    max: 131
+    long: true
+    required: false
+  - key: a.foundAt
+    label: Date and time we found out
+    kind: text
+    max: 157
+    long: true
+    required: false
+  - key: a.what
+    label: What happened
+    kind: text
+    max: 157
+    long: true
+    required: false
+  - key: a.where
+    label: Where it happened
+    kind: text
+    max: 157
+    long: true
+    required: false
+  - key: a.affected
+    label: Number of people affected
+    kind: text
+    max: 142
+    long: true
+    required: false
+  - key: a.kinds
+    label: Kinds of personal data involved
+    kind: text
+    max: 157
+    long: true
+    required: false
+  - key: a.impact
+    label: Likely impact on the people affected
+    kind: text
+    max: 157
+    long: true
+    required: false
+  - key: reference
+    label: Our reference
+    kind: text
+    max: 11
+    required: false
+  - key: b.facts
+    label: 'Updated facts: what, how much, when, where'
+    kind: text
+    max: 400
+    long: true
+    required: false
+  - key: b.reasons
+    label: Events, circumstances and reasons
+    kind: text
+    max: 400
+    long: true
+    required: false
+  - key: b.reduce
+    label: What we did to reduce the risk
+    kind: text
+    max: 400
+    long: true
+    required: false
+  - key: b.who
+    label: What we know about who caused it
+    kind: text
+    max: 400
+    long: true
+    required: false
+  - key: b.prevent
+    label: What we are doing so it does not happen again
+    kind: text
+    max: 400
+    long: true
+    required: false
+  - key: b.noticeDate
+    label: 'Notices sent to affected people: date'
+    kind: date
+    minYear: 2000
+    required: false
+  - key: b.method
+    label: 'Notices sent to affected people: method'
+    kind: text
+    max: 41
+    required: false
+  - key: b.number
+    label: 'Notices sent to affected people: number'
+    kind: text
+    max: 20
+    required: false

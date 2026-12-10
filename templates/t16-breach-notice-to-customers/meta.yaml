@@ -1,0 +1,109 @@
+id: BOLDAY-T16-V1
+code: t16
+version: 1
+slug: breach-notice-to-customers
+name: Breach Notice to Customers
+status: draft
+regime: dpdp-2023
+regimeFrom: 2027-05-13
+reviewedOn: null
+languages:
+  - en
+orientation: portrait
+fields:
+  - key: business.name
+    label: Business name
+    kind: text
+    max: 41
+    required: true
+  - key: business.contact
+    label: Business phone or email
+    kind: contact
+    required: true
+  - key: date
+    label: Date
+    kind: date
+    minYear: 2000
+    required: false
+  - key: reference
+    label: Our reference
+    kind: text
+    max: 26
+    required: false
+  - key: happened
+    label: What happened
+    kind: text
+    max: 240
+    long: true
+    required: true
+  - key: data
+    label: What data was involved
+    kind: text
+    max: 200
+    long: true
+    required: true
+  - key: meaning
+    label: What it could mean for you
+    kind: text
+    max: 200
+    long: true
+    required: false
+  - key: done
+    label: What we have done
+    kind: text
+    max: 240
+    long: true
+    required: true
+  - key: also
+    label: 'What you can do: also'
+    kind: text
+    max: 160
+    long: true
+    required: false
+  - key: talk.first
+    label: 'Contact person: first name'
+    kind: text
+    max: 16
+    required: true
+    pair: talk.last
+  - key: talk.last
+    label: 'Contact person: last name'
+    kind: text
+    max: 16
+    required: true
+    pair: talk.first
+  - key: talk.phone
+    label: Phone
+    kind: phone
+    required: true
+  - key: signer.first
+    label: 'Signer: first name'
+    kind: text
+    max: 26
+    required: false
+    pair: signer.last
+  - key: signer.last
+    label: 'Signer: last name'
+    kind: text
+    max: 26
+    required: false
+    pair: signer.first
+  - key: signer.title
+    label: Designation of the signer
+    kind: text
+    max: 26
+    required: false
+  - key: customer.first
+    label: 'Customer: first name'
+    kind: text
+    max: 25
+    required: false
+    pair: customer.last
+    person: true
+  - key: customer.last
+    label: 'Customer: last name'
+    kind: text
+    max: 25
+    required: false
+    pair: customer.first
+    person: true

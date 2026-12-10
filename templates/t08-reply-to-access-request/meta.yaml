@@ -1,0 +1,97 @@
+id: BOLDAY-T08-V1
+code: t08
+version: 1
+slug: reply-to-access-request
+name: Reply to an Access Request
+status: draft
+regime: dpdp-2023
+regimeFrom: 2027-05-13
+reviewedOn: null
+languages:
+  - en
+orientation: portrait
+fields:
+  - key: business.name
+    label: Business name
+    kind: text
+    max: 41
+    required: true
+  - key: business.contact
+    label: Business phone or email
+    kind: contact
+    required: true
+  - key: contact.at
+    label: Contact for corrections and deletions (phone or email)
+    kind: contact
+    required: true
+  - key: reply.date
+    label: Our reply date
+    kind: date
+    minYear: 2000
+    required: false
+  - key: request.no
+    label: Their request number
+    kind: text
+    max: 39
+    required: false
+    person: true
+  - key: request.date
+    label: Date of their request
+    kind: date
+    minYear: 2000
+    required: false
+    person: true
+  - key: requester.first
+    label: 'Customer: first name'
+    kind: text
+    max: 25
+    required: false
+    pair: requester.last
+    person: true
+  - key: requester.last
+    label: 'Customer: last name'
+    kind: text
+    max: 25
+    required: false
+    pair: requester.first
+    person: true
+  - key: answer.hold
+    label: '1. What we hold'
+    kind: text
+    max: 261
+    long: true
+    required: true
+    person: true
+  - key: answer.use
+    label: '2. What we do with it'
+    kind: text
+    max: 261
+    long: true
+    required: true
+    person: true
+  - key: answer.shared
+    label: '3. Who we have shared it with'
+    kind: text
+    max: 261
+    long: true
+    required: true
+    person: true
+  - key: answer.keep
+    label: '4. How long we will keep it'
+    kind: text
+    max: 261
+    long: true
+    required: true
+    person: true
+  - key: signer.first
+    label: 'Privacy contact who signs: first name'
+    kind: text
+    max: 39
+    required: false
+    pair: signer.last
+  - key: signer.last
+    label: 'Privacy contact who signs: last name'
+    kind: text
+    max: 39
+    required: false
+    pair: signer.first

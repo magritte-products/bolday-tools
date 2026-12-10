@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 Magritte Technologies Private Limited
+# SPDX-License-Identifier: MIT
+id: BOLDAY-X01-V1
+code: x01
+version: 1
+slug: draft-fixture
+name: Draft fixture
+status: draft
+regime: dpdp-2023
+regimeFrom: 2027-05-13
+reviewedOn: null
+languages:
+  - en
+orientation: portrait
+fields:
+  - key: business.name
+    label: Business name
+    kind: text
+    max: 49
+    required: true
