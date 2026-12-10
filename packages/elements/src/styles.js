@@ -186,32 +186,52 @@ export function pageMarkRule(text) {
   return `@page { @bottom-center { content: ${pageMarkContent(text)}; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif; font-size: 8.5pt; color: #333; } }\n`;
 }
 
+const SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif';
+
+/** The height of the page line's header row; the page's top margin is shortened by this much, so the text of a form starts where it would without the line. */
+const PAGE_LINE_HEIGHT = '6mm';
+const PAGE_MARGIN = (pageLine) => (pageLine ? `calc(16mm - ${PAGE_LINE_HEIGHT}) 15mm 16mm 15mm` : '16mm 15mm 16mm 15mm');
+
+/**
+ * The table that carries the page line (see print.js). Its header repeats on every printed page and takes its own room.
+ * @param {string} [scope] a selector prefix
+ */
+function pageLineRules(scope = '') {
+  return `${scope}.bcnb-print-table { inline-size: 100%; table-layout: fixed; border-collapse: collapse; border-spacing: 0; }
+${scope}.bcnb-print-table > thead { display: table-header-group; }
+${scope}.bcnb-print-table > tbody { display: table-row-group; }
+${scope}.bcnb-print-table > thead > tr > td, ${scope}.bcnb-print-table > tbody > tr > td { padding: 0; vertical-align: top; }
+${scope}.bcnb-print-table > thead > tr > .bcnb-page-line { block-size: ${PAGE_LINE_HEIGHT}; padding: 0; vertical-align: top; text-align: right; font-family: ${SANS}; font-size: 8pt; line-height: 1.2; color: #333; }
+`;
+}
+
 /**
  * Rules for the light-DOM print copy: hidden on screen; in print, every other child of <body> is
  * hidden and only the copy shows, on A4 portrait, with the page mark (if any) in the bottom margin.
  * @param {string|null} [pageMark] a page mark's text
+ * @param {boolean} [pageLine] true when the copy is wrapped with a page line (the top margin shrinks by the line's height)
  */
-export function printCss(pageMark = null) {
+export function printCss(pageMark = null, pageLine = false) {
   return `
 .bcnb-print-root { display: none; }
 @media print {
-  @page { size: A4 portrait; margin: 16mm 15mm 16mm 15mm; }
+  @page { size: A4 portrait; margin: ${PAGE_MARGIN(pageLine)}; }
   ${pageMarkRule(pageMark)}  html, body { background: #fff !important; }
   body > *:not(.bcnb-print-root) { display: none !important; }
   body > .bcnb-print-root { display: block !important; margin: 0 !important; padding: 0 !important; }
   .bcnb-print-root .bcnb-notice { max-inline-size: none; margin: 0; padding: 0; box-shadow: none; }
   .bcnb-print-root a { color: #111; }
-}
+  ${pageLineRules('.bcnb-print-root ')}}
 ` + NOTICE_CSS;
 }
 
 /** The stylesheet of a print window (print-mode="window"), where the notice is the whole page. */
-export function windowPrintCss(pageMark = null) {
+export function windowPrintCss(pageMark = null, pageLine = false) {
   return `
-@page { size: A4 portrait; margin: 16mm 15mm 16mm 15mm; }
+@page { size: A4 portrait; margin: ${PAGE_MARGIN(pageLine)}; }
 ${pageMarkRule(pageMark)}html, body { margin: 0; background: #fff; }
 @media screen { body { padding: 16mm 15mm; } }
-` + NOTICE_CSS;
+${pageLineRules()}` + NOTICE_CSS;
 }
 
 /** The print rules without a page mark (the builder's one-page notice). */

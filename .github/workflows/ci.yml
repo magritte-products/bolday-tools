@@ -93,7 +93,7 @@ jobs:
           ci_dir="$RUNNER_TEMP/ci-npm"
           mkdir -p "$ci_dir"
           cp tools/ci/package.json tools/ci/package-lock.json "$ci_dir/"
-          npm ci --prefix "$ci_dir" --ignore-scripts --no-fund --no-audit
+          npm ci --prefix "$ci_dir" --ignore-scripts --omit=optional --no-fund --no-audit
           # Installed outside the checkout (reuse lint and the other checks scan the tree). The tests resolve 'playwright'
           # through NODE_PATH; the CLI is the locked one, so npx cannot fetch another.
           echo "NODE_PATH=$ci_dir/node_modules" >> "$GITHUB_ENV"

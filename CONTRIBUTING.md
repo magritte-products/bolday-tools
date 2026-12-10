@@ -15,7 +15,7 @@ Every commit must carry a `Signed-off-by:` line with your name and email, certif
 git commit -s -m "Fix the watermark's handling of rotated images"
 ```
 
-The sign-off certifies that you wrote the change or otherwise have the right to submit it under the licence of the files it touches. A check on every pull request refuses commits without one. We don't ask for a contributor licence agreement: what you contribute is licensed under the same licence as the file you change (MIT for code, CC BY 4.0 for template text).
+The sign-off certifies that you wrote the change or otherwise have the right to submit it under the licence of the files it touches. A check on every pull request refuses commits without one. Merge commits that git generates are exempt; every other commit in the range is checked. We don't ask for a contributor licence agreement: what you contribute is licensed under the same licence as the file you change (MIT for code, CC BY 4.0 for template text).
 
 ## What we accept
 
@@ -41,7 +41,7 @@ The CI and release workflows use no third-party actions, and every tool they ins
 
 - **Node** is a tarball from nodejs.org checked against a pinned SHA-256 (`tools/install-node.sh`).
 - **reuse** is installed from `tools/ci/requirements-reuse.txt`: the version and every dependency, each with the SHA-256 of every published file, installed with `pip install --require-hashes --no-deps`. To update, generate a new file with `pip-compile --generate-hashes --strip-extras --no-header --no-annotate` in a CPython 3.12 environment from a one-line input (`reuse==<version>`), keep the header comment, and review the diff.
-- **Playwright and npm** (the release workflow's publisher) are installed with `npm ci` from `tools/ci/package.json` and `tools/ci/package-lock.json`, copied to a directory outside the checkout (the licence check scans the whole tree, so the installed packages must not sit in it). The lockfile records an integrity hash for each package. To update, change the version in `tools/ci/package.json`, run `npm install --package-lock-only --ignore-scripts` in `tools/ci`, and keep the Playwright version equal to the one the tests were run with. The tests find the locked Playwright through `NODE_PATH=<that directory>/node_modules`.
+- **Playwright, pdf.js and npm** (the release workflow's publisher; pdf.js is what the tests use to read the text of a printed PDF) are installed with `npm ci` (with `--omit=optional`, so pdf.js's optional native canvas is not installed) from `tools/ci/package.json` and `tools/ci/package-lock.json`, copied to a directory outside the checkout (the licence check scans the whole tree, so the installed packages must not sit in it). The lockfile records an integrity hash for each package. To update, change the version in `tools/ci/package.json`, run `npm install --package-lock-only --ignore-scripts` in `tools/ci`, and keep the Playwright version equal to the one the tests were run with. The tests find the locked Playwright through `NODE_PATH=<that directory>/node_modules`.
 - **gitleaks** is a release tarball checked against a pinned SHA-256 in the workflow files.
 
 `tools/check-ci-pins.mjs` fails when a requirement has lost its hash, a locked package its checksum or registry address, or a workflow installs without `--require-hashes` or `npm ci --ignore-scripts` (it also refuses global installs and `npx`). It runs in `npm run check` with a planted fixture and an empty tree.

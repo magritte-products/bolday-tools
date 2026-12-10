@@ -11,4 +11,5 @@ jobs:
       - run: pip install reuse
       - run: npm install -g playwright
       - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npx playwright install

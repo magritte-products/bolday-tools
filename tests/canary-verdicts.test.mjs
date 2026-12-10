@@ -44,3 +44,13 @@ test('one failing check is not enough when the plant must fail two', () => {
   const v = canaryVerdicts(['chromium'], [row('chromium', 'rule holds x', false), row('chromium', 'colour contrasts x', true)], [A, B]);
   assert.equal(v[0].v, 'uncaught');
 });
+
+test('with two canary checks, a failure on one and n/a on the other is caught (an engine that cannot print to a PDF)', () => {
+  const v = canaryVerdicts(['webkit'], [row('webkit', 'rule holds x', false), row('webkit', 'colour contrasts x', true, true, 'no PDF here')], [A, B]);
+  assert.deepEqual(v, [{ engine: 'webkit', v: 'caught' }]);
+});
+
+test('a failure on one canary check does not cover a passing one', () => {
+  const v = canaryVerdicts(['webkit'], [row('webkit', 'rule holds x', false), row('webkit', 'colour contrasts x', true)], [A, B]);
+  assert.equal(v[0].v, 'uncaught');
+});

@@ -8,7 +8,7 @@
 //   tools/ci/package-lock.json        at least one package; every package has an sha512 integrity of the right length and a
 //                                     `resolved` address on registry.npmjs.org (bundled and linked packages are exempt)
 //   .github/workflows/*.yml           every `pip install` carries --require-hashes and -r tools/ci/requirements-reuse.txt;
-//                                     every `npm ci` carries --ignore-scripts; no global install (npm install -g, npm i -g,
+//                                     every `npm ci` carries --ignore-scripts and --omit=optional; no global install (npm install -g, npm i -g,
 //                                     pip install --user), no npx, no `npm install <name>`
 //
 //   node tools/check-ci-pins.mjs              check this repository
@@ -68,6 +68,7 @@ export function checkWorkflow(name, text) {
       if (/--user\b/.test(l)) problems.push(`${at}: pip install --user`);
     }
     if (/\bnpm\s+ci\b/.test(l) && !/--ignore-scripts\b/.test(l)) problems.push(`${at}: npm ci without --ignore-scripts`);
+    if (/\bnpm\s+ci\b/.test(l) && !/--omit=optional\b/.test(l)) problems.push(`${at}: npm ci without --omit=optional (it would install the optional packages and their platform binaries)`);
     if (/\bnpm\s+(?:i|install|add)\b[^|;&]*(?:\s-g\b|--global\b)/.test(l)) problems.push(`${at}: global npm install`);
     if (/\bnpx\b/.test(l)) problems.push(`${at}: npx fetches whatever is current`);
     if (/\bnpm\s+(?:i|install|add)\s+(?!-)[@A-Za-z]/.test(l)) problems.push(`${at}: npm install of a named package (use npm ci from the lockfile)`);

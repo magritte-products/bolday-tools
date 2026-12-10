@@ -67,6 +67,7 @@ const BROWSER = [
   { id: 'BT-04', file: './draft-line.mjs', canary: /every output carries its form ID/ },
   { id: 'BT-05', file: './attribution.mjs', canary: [/^preview: off removes exactly/, /^watermark output: off draws no suffix/] },
   { id: 'BT-17', file: './form-line-visible.mjs', canary: /form line visible in print media$/ },
+  { id: 'BT-25', file: './page-marker.mjs', canary: [/print copy: the page line is the header of a table/, /^T03: PDF: the first line of every page/, /^T03: PDF \(window\): the first line of every page/] },
   { id: 'BT-21', file: './legal-advice-once.mjs', canary: /^element renderer: .*exactly once/ },
   { id: 'BT-18', file: './page-mark.mjs', canary: [/^@page bottom-centre margin box/, /^page mark colour contrasts/, /^PDF text\b.* on every page$/, /^sheet form: @page bottom-centre/, /^sheet form: PDF text\b.* on every page$/] },
 ];
@@ -162,7 +163,7 @@ if (want('BT-22')) {
   try {
     for (const f of ['canary-verdicts.mjs', 'canary-verdicts.test.mjs']) cpSync(join(ROOT, 'tests', f), join(scratch, f));
     const src = readFileSync(join(scratch, 'canary-verdicts.mjs'), 'utf8');
-    const planted = src.replace('rowsFor(re).every((r) => r.na)', 'true');
+    const planted = src.replace('rows.every((r) => r.na)', 'true');
     if (planted === src) detail = 'could not plant: the n/a condition was not found';
     else {
       writeFileSync(join(scratch, 'canary-verdicts.mjs'), planted);

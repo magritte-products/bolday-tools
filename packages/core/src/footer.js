@@ -28,13 +28,25 @@ export function attributionOn(opts = {}) {
  * A print template's: 'Form BOLDAY-T03-V1 (draft, under legal review)'.
  */
 export function formLine(meta, lang = 'en') {
-  let state;
-  if (meta.status === 'draft') state = t(lang, 'footer.state.draft');
-  else if (meta.status === 'counsel-reviewed') state = t(lang, 'footer.state.counsel-reviewed', { date: formatDateEnIn(meta.reviewedOn) });
-  else if (meta.status === 'community') state = t(lang, 'footer.state.community');
-  else throw new Error(`footer: unknown status ${JSON.stringify(meta.status)}`);
   // A print template's usage sentence already says "not legal advice", so its form line is the ID and the state alone.
-  return t(lang, meta.code === BUILDER_CODE ? 'footer.formLine' : 'footer.formLine.print', { id: meta.id, state });
+  return t(lang, meta.code === BUILDER_CODE ? 'footer.formLine' : 'footer.formLine.print', { id: meta.id, state: stateText(meta, lang) });
+}
+
+/** The state of a form as it prints beside its ID: 'draft, under legal review', 'reviewed 3 December 2026', ... */
+function stateText(meta, lang) {
+  if (meta.status === 'draft') return t(lang, 'footer.state.draft');
+  if (meta.status === 'counsel-reviewed') return t(lang, 'footer.state.counsel-reviewed', { date: formatDateEnIn(meta.reviewedOn) });
+  if (meta.status === 'community') return t(lang, 'footer.state.community');
+  throw new Error(`footer: unknown status ${JSON.stringify(meta.status)}`);
+}
+
+/**
+ * The page line: the form ID and its state, 'Form BOLDAY-T03-V1 (draft, under legal review)'. A renderer prints it at the
+ * top of every page, from a block the browser repeats on each page, so no page of a form shows its text without saying
+ * what state the form is in. It is the same for every template, the builder's notice included.
+ */
+export function pageLine(meta, lang = 'en') {
+  return t(lang, 'footer.pageLine', { id: meta.id, state: stateText(meta, lang) });
 }
 
 /**
@@ -47,7 +59,7 @@ export function formLine(meta, lang = 'en') {
  * @param {object} meta a template's meta (checked here)
  * @param {{lang?: string, attribution?: boolean|'on'|'off'}} [opts]
  * @returns {{attribution: null|{text: string, link: {text: string, href: string}, tagline: string, wordmark: true},
- *   formLine: string, codeLine: string|null, usage: string|null, pageMark: null|{kind: 'page'|'sheet', text: string},
+ *   formLine: string, pageLine: string, codeLine: string|null, usage: string|null, pageMark: null|{kind: 'page'|'sheet', text: string},
  *   status: string, id: string, reviewedOn: string|null}}
  *   `codeLine`, `usage` and `pageMark` are null for the builder's notice (code 'cnb'), which is one page and prints none
  *   of them. `codeLine` is the site's code line, 'BOLDAY-T02P-V1 · Counter Poster' (the form's `footerName`, else its
@@ -78,6 +90,7 @@ export function footer(meta, opts = {}) {
   return {
     attribution,
     formLine: formLine(m, lang),
+    pageLine: pageLine(m, lang),
     codeLine: print ? t(lang, 'footer.codeLine', { id: m.id, name: m.footerName ?? m.name }) : null,
     usage: print ? t(lang, 'footer.usage') : null,
     pageMark,

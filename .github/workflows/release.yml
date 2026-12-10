@@ -95,7 +95,7 @@ jobs:
           ci_dir="$RUNNER_TEMP/ci-npm"
           mkdir -p "$ci_dir"
           cp tools/ci/package.json tools/ci/package-lock.json "$ci_dir/"
-          npm ci --prefix "$ci_dir" --ignore-scripts --no-fund --no-audit
+          npm ci --prefix "$ci_dir" --ignore-scripts --omit=optional --no-fund --no-audit
           echo "NODE_PATH=$ci_dir/node_modules" >> "$GITHUB_ENV"
           "$ci_dir/node_modules/.bin/playwright" --version
           "$ci_dir/node_modules/.bin/playwright" install --with-deps chromium firefox webkit
@@ -160,7 +160,7 @@ jobs:
           ci_dir="$RUNNER_TEMP/ci-npm"
           mkdir -p "$ci_dir"
           cp tools/ci/package.json tools/ci/package-lock.json "$ci_dir/"
-          npm ci --prefix "$ci_dir" --ignore-scripts --no-fund --no-audit
+          npm ci --prefix "$ci_dir" --ignore-scripts --omit=optional --no-fund --no-audit
           echo "$ci_dir/node_modules/.bin" >> "$GITHUB_PATH"
           "$ci_dir/node_modules/.bin/npm" --version
       - name: Dry run for both packages (publishes nothing)
@@ -203,7 +203,7 @@ jobs:
           ci_dir="$RUNNER_TEMP/ci-npm"
           mkdir -p "$ci_dir"
           cp tools/ci/package.json tools/ci/package-lock.json "$ci_dir/"
-          npm ci --prefix "$ci_dir" --ignore-scripts --no-fund --no-audit
+          npm ci --prefix "$ci_dir" --ignore-scripts --omit=optional --no-fund --no-audit
           echo "$ci_dir/node_modules/.bin" >> "$GITHUB_PATH"
           "$ci_dir/node_modules/.bin/npm" --version
           npm config set registry https://registry.npmjs.org/

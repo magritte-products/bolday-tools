@@ -13,7 +13,7 @@ export { render, checkSlots, RenderError } from './render.js';
 export { validate, isEmail, isPhone, formatPhone, phoneDigits, isEmptyValue } from './validate.js';
 export { istDate, addDaysIst, formatDateEnIn, parseIsoDate, isIsoDate, MONTHS_EN } from './dates.js';
 export { t, hasMessage, DICTIONARIES } from './i18n.js';
-export { footer, formLine, attributionOn } from './footer.js';
+export { footer, formLine, pageLine, attributionOn } from './footer.js';
 export { consentNotice, AADHAAR } from './consent-notice.js';
 
 /** The package version. */

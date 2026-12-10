@@ -14,6 +14,9 @@
 import { startServer } from './server.mjs';
 import { Results, launch, PROBE, HELPERS, FORM_LINE, standalone } from './lib.mjs';
 
+// The print copy starts with the page line (the form ID and its state), which a browser repeats on every printed page.
+const PAGE_LINE = 'Form BOLDAY-CNB-V4 (draft, under legal review)';
+
 export const ID = 'BT-03';
 export const TITLE = 'A4 print';
 
@@ -54,7 +57,7 @@ export async function run({ engines = ['chromium'], plant = false } = {}) {
         const text = squash(await page.evaluate(() => document.body.innerText));
         R.check(engine, 'print media: no host page text ("Host page", host footer)', !text.includes('Host page') && !text.includes('Host page footer'), text.slice(0, 160));
         R.check(engine, 'print media: no builder form text', !/Start again|Add a row|Your business/.test(text), text.slice(0, 160));
-        R.check(engine, 'print media: the notice prints', text.startsWith('Purpose Notice and Consent Form') && text.includes('Rao Tax Associates'), text.slice(0, 160));
+        R.check(engine, 'print media: the notice prints', text.startsWith(`${PAGE_LINE} Purpose Notice and Consent Form`) && text.includes('Rao Tax Associates'), text.slice(0, 160));
         R.check(engine, 'print media: the form line prints', text.includes(FORM_LINE), text.slice(-200));
 
         if (engine === 'chromium') {

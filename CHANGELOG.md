@@ -9,6 +9,8 @@ All notable changes to this repository are recorded here. Versions follow [Seman
 
 ## Unreleased
 
+- Every printed page of a form starts with its form ID and state (`Form BOLDAY-T03-V1 (draft, under legal review)`), not only the last page. The print copy sits in a table whose header holds the line, which a browser repeats on every page it spans and which takes its own room. `footer()` returns it as `pageLine`; `<bolday-consent-notice-builder>` carries it in `data-page-line`; `pageLine()` is exported by `@bolday/tools-core`. The form line at the end of the form is unchanged. The page's top margin is shortened by the height of the line, so a form runs over the same pages as without it.
+
 ### Added
 
 - `@bolday/tools-core`: template parsing, field validation, rendering to a document model, dates and strings.
