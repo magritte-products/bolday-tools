@@ -17,6 +17,11 @@
  * A print template's notice carries its page mark in `data-page-mark`; the print rules then include an @page margin
  * box that prints it with CSS counters (see styles.js).
  *
+ * Every notice carries its page line (the form ID and its state) in `data-page-line`. The print copy is wrapped in a
+ * table whose header holds that line: a browser repeats a table's header at the top of every page the table spans, so no
+ * printed page of a form is without it, and the header takes its own room, so it never covers the text. (A fixed-position
+ * block repeats too, but sits on the text; an @page margin box prints in Chromium only.)
+ *
  * Nothing here loads anything, stores anything or writes markup from strings.
  */
 
@@ -26,6 +31,29 @@ import { printCss, windowPrintCss, constructSheet, styleElement } from './styles
 export const PAGE_MARK_ATTRIBUTE = 'data-page-mark';
 
 const pageMarkOf = (notice) => notice.getAttribute(PAGE_MARK_ATTRIBUTE) || null;
+
+/** The notice's page line (the form ID and its state), set by buildNotice: printed at the top of every page. */
+export const PAGE_LINE_ATTRIBUTE = 'data-page-line';
+
+const pageLineOf = (notice) => notice.getAttribute(PAGE_LINE_ATTRIBUTE) || null;
+
+/**
+ * The print copy inside a table whose header is the page line; the copy itself when there is no page line.
+ * @param {Document} doc
+ * @param {Element} copy
+ * @param {string|null} line
+ */
+function withPageLine(doc, copy, line) {
+  if (!line) return copy;
+  const table = doc.createElement('table');
+  table.className = 'bcnb-print-table';
+  table.setAttribute('role', 'presentation');
+  const head = table.createTHead().insertRow().insertCell();
+  head.className = 'bcnb-page-line';
+  head.textContent = line;
+  table.createTBody().insertRow().insertCell().append(copy);
+  return table;
+}
 
 /** How long the inline copy may stay if afterprint never fires. */
 export const CLEANUP_AFTER_MS = 60000;
@@ -51,9 +79,9 @@ function printInline(notice, { doc, nonce, onDone }) {
   const container = doc.createElement('div');
   container.className = 'bcnb-print-root';
   container.setAttribute(PRINT_ROOT_ATTRIBUTE, '');
-  container.append(doc.importNode(notice, true));
+  container.append(withPageLine(doc, doc.importNode(notice, true), pageLineOf(notice)));
 
-  const css = printCss(pageMarkOf(notice));
+  const css = printCss(pageMarkOf(notice), Boolean(pageLineOf(notice)));
   const sheet = constructSheet(doc, css);
   // The <style> carries the host's nonce. Without a nonce it is added only where constructed stylesheets are
   // unavailable: a host whose style-src lists no nonce would refuse it, and the adopted copy already applies.
@@ -103,11 +131,11 @@ function printWindow(notice, { doc, nonce, title, lang }) {
     const d = w.document;
     d.documentElement.lang = lang || 'en';
     d.title = title || '';
-    const css = windowPrintCss(pageMarkOf(notice));
+    const css = windowPrintCss(pageMarkOf(notice), Boolean(pageLineOf(notice)));
     const sheet = constructSheet(d, css);
     if (sheet) d.adoptedStyleSheets = [sheet];
     else (d.head ?? d.documentElement).append(styleElement(d, css, nonce));
-    d.body.append(d.adoptNode(notice.cloneNode(true)));
+    d.body.append(withPageLine(d, d.adoptNode(notice.cloneNode(true)), pageLineOf(notice)));
     w.addEventListener('afterprint', () => w.close());
     w.focus();
     w.print();

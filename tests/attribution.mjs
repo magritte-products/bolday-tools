@@ -36,6 +36,8 @@ const DRAW_LOG = `(() => {
   }
 })();`;
 
+// The print copy starts with the page line (the form ID and its state), which a browser repeats on every printed page.
+const PAGE_LINE = 'Form BOLDAY-CNB-V4 (draft, under legal review)';
 const SUFFIX_WORDS = /watermarked with bolday/i;
 const SUFFIX_URL = /bolday\.in\/tools\/watermark/i;
 
@@ -122,7 +124,7 @@ export async function run({ engines = ['chromium'], plant = false } = {}) {
         R.check(engine, 'preview: off removes exactly wordmark, attribution text, link, tagline', JSON.stringify(removed) === JSON.stringify(expected) && added.length === 0,
           `removed ${JSON.stringify(removed)} added ${JSON.stringify(added)}`);
         R.check(engine, 'preview: form line stays with attribution off', res.off.includes(FORM_LINE) && res.on.includes(FORM_LINE));
-        R.check(engine, 'print copy with attribution off equals the off preview', res.printed && JSON.stringify(res.printTokens) === JSON.stringify(res.off),
+        R.check(engine, 'print copy with attribution off equals the off preview', res.printed && JSON.stringify(res.printTokens.slice(res.printTokens.indexOf(PAGE_LINE) + 1)) === JSON.stringify(res.off) && res.printTokens.indexOf(PAGE_LINE) === 0,
           `printed ${res.printed}; ${removedRun(res.printTokens, res.off).removed.join(' | ')}`);
         R.check(engine, 'attribution back on restores the same output', JSON.stringify(res.back) === JSON.stringify(res.on));
         if (!plant) {

@@ -18,7 +18,7 @@
 import { parseMeta, parseBody, render, validate as validateValues, defaultValues, t as coreT } from '../../core/src/index.js';
 import { META_YAML, BODY } from './cnb-template.js';
 import { BUILDER_CSS, applyStyles } from './styles.js';
-import { printNotice, cleanupPrint, PAGE_MARK_ATTRIBUTE } from './print.js';
+import { printNotice, cleanupPrint, PAGE_MARK_ATTRIBUTE, PAGE_LINE_ATTRIBUTE } from './print.js';
 
 export { printNotice };
 import { owlMark } from './wordmark.js';
@@ -196,6 +196,7 @@ export function buildNotice(doc, model) {
   article.lang = model.lang;
   article.dataset.formId = model.id;
   if (model.footer.pageMark) article.setAttribute(PAGE_MARK_ATTRIBUTE, model.footer.pageMark.text);
+  if (model.footer.pageLine) article.setAttribute(PAGE_LINE_ATTRIBUTE, model.footer.pageLine);
 
   for (const block of model.blocks) {
     switch (block.type) {

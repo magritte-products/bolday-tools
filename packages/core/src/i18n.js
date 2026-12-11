@@ -14,6 +14,7 @@ const en = Object.freeze({
   'footer.tagline': 'Share boldly.',
   'footer.formLine': 'Form {id} ({state}) · This template is not legal advice.',
   'footer.formLine.print': 'Form {id} ({state})',
+  'footer.pageLine': 'Form {id} ({state})',
   'footer.codeLine': '{id} · {name}',
   'footer.usage': 'General template, not legal advice. Check it suits your business before use.',
   'footer.pageMark.page': 'Page {page} of {pages}',

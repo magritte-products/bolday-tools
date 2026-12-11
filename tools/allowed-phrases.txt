@@ -14,3 +14,5 @@ crossorigin="anonymous"
 Relationship proof seen
 proof of incapacity
 Proof attached
+# A table the width of the print page: a CSS length in the print rules, not a claim about the tools.
+inline-size: 100%;

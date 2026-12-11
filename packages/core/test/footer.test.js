@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { parseMeta, parseBody, render, footer, MetaError } from '../src/index.js';
+import { parseMeta, parseBody, render, footer, pageLine, MetaError } from '../src/index.js';
 
 const DIR = fileURLToPath(new URL('../../../templates/cnb-consent-notice/', import.meta.url));
 const cnbMeta = () => ({ ...parseMeta(readFileSync(DIR + 'meta.yaml', 'utf8')) });
@@ -27,6 +27,7 @@ test('builder footer, draft: the exact documented shape', () => {
       wordmark: true,
     },
     formLine: 'Form BOLDAY-CNB-V4 (draft, under legal review) · This template is not legal advice.',
+    pageLine: 'Form BOLDAY-CNB-V4 (draft, under legal review)',
     codeLine: null,
     usage: null,
     pageMark: null,
@@ -124,4 +125,29 @@ test('render() never returns a model without footer.formLine (attempts to break 
 test('a draft template always renders the draft line', () => {
   const model = render({ meta: printMeta(), body: { en: parseBody('# Counter Poster\n\n{{business.name}}') } }, {}, { attribution: false });
   assert.match(model.footer.formLine, /draft, under legal review/);
+});
+
+test('the page line is the form ID and its state, for the builder and for print templates alike', () => {
+  assert.equal(footer(cnbMeta()).pageLine, 'Form BOLDAY-CNB-V4 (draft, under legal review)');
+  assert.equal(footer(printMeta()).pageLine, 'Form BOLDAY-T02P-V1 (draft, under legal review)');
+  assert.equal(pageLine(printMeta()), footer(printMeta()).pageLine);
+  assert.equal(footer(printMeta({ status: 'counsel-reviewed', reviewedOn: '2026-12-03' })).pageLine, 'Form BOLDAY-T02P-V1 (reviewed 3 December 2026)');
+  assert.equal(footer(printMeta({ status: 'community', reviewedOn: '2027-01-15' })).pageLine, 'Form BOLDAY-T02P-V1 (community translation, not reviewed)');
+});
+
+test('the page line does not say "not legal advice", so that sentence still prints once on a form', () => {
+  assert.doesNotMatch(footer(cnbMeta()).pageLine, /legal advice/i);
+  assert.doesNotMatch(footer(printMeta()).pageLine, /legal advice/i);
+});
+
+test('the page line does not depend on attribution: it is there with attribution off', () => {
+  for (const off of [false, 'off']) {
+    assert.equal(footer(printMeta(), { attribution: off }).pageLine, footer(printMeta()).pageLine);
+    assert.equal(footer(cnbMeta(), { attribution: off }).pageLine, footer(cnbMeta()).pageLine);
+  }
+});
+
+test('render() carries the page line in the footer of the model', () => {
+  const model = render({ meta: printMeta(), body: { en: parseBody('# Counter Poster\n\n{{business.name}}') } }, {});
+  assert.equal(model.footer.pageLine, 'Form BOLDAY-T02P-V1 (draft, under legal review)');
 });

@@ -49,12 +49,12 @@ function gitCommits(range, repo = ROOT) {
   if (head.status !== 0) throw new Error(`the repository at ${repo} has no commits yet, so the range ${range} cannot be checked`);
   const boundary = shallowBoundary(repo);
   if (boundary.size) {
-    const list = spawnSync('git', ['-C', repo, 'rev-list', range], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    const list = spawnSync('git', ['-C', repo, 'rev-list', '--no-merges', range], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
     if (list.status !== 0) throw new Error(`git rev-list ${range} failed: ${list.stderr.trim()}`);
     const cut = list.stdout.split('\n').filter((h) => boundary.has(h.trim()));
     if (cut.length) throw new Error(`the range ${range} reaches the shallow boundary at ${cut[0].slice(0, 12)}: commits below it were not fetched and would go unchecked (fetch more history, e.g. git fetch --unshallow)`);
   }
-  const r = spawnSync('git', ['-C', repo, 'log', '--format=%H%x00%B%x00%x00', range], {
+  const r = spawnSync('git', ['-C', repo, 'log', '--no-merges', '--format=%H%x00%B%x00%x00', range], {
     encoding: 'utf8',
     maxBuffer: 64 * 1024 * 1024,
   });
