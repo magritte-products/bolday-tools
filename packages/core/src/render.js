@@ -271,6 +271,7 @@ export function render(template, values = {}, opts = {}) {
     id: meta.id,
     version: meta.version,
     status: meta.status,
+    orientation: meta.orientation,
     lang,
     title,
     blocks,

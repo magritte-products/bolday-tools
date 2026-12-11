@@ -3,7 +3,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cssString, pageMarkContent, pageMarkRule, printCss, windowPrintCss } from '../src/styles.js';
+import { cssString, pageMarkContent, pageMarkRule, pageSize, printCss, windowPrintCss } from '../src/styles.js';
 
 test('cssString escapes quotes, backslashes and line breaks, so a name cannot end the string early', () => {
   assert.equal(cssString('plain'), '"plain"');
@@ -74,4 +74,17 @@ test('the page line table resets only its own cells, keeps its width, and the to
     assert.match(css, /margin: calc\(16mm - 6mm\) 15mm 16mm 15mm/);
   }
   for (const css of [printCss(null), windowPrintCss(null)]) assert.match(css, /margin: 16mm 15mm 16mm 15mm/);
+});
+
+test('the page size is A4 in the orientation the template asks for; anything but landscape is portrait', () => {
+  assert.equal(pageSize('landscape'), 'A4 landscape');
+  assert.equal(pageSize('portrait'), 'A4 portrait');
+  for (const odd of [undefined, null, '', 'sideways', 'LANDSCAPE']) assert.equal(pageSize(odd), 'A4 portrait');
+});
+
+test('the print rules carry the orientation into @page, for the inline copy and for the print window', () => {
+  assert.match(printCss(null, true, 'landscape'), /@page \{ size: A4 landscape; margin: calc\(16mm - 6mm\) 15mm 16mm 15mm; \}/);
+  assert.match(windowPrintCss(null, true, 'landscape'), /@page \{ size: A4 landscape; /);
+  assert.match(printCss(null, false), /@page \{ size: A4 portrait; margin: 16mm 15mm 16mm 15mm; \}/);
+  assert.match(windowPrintCss(), /@page \{ size: A4 portrait; /);
 });

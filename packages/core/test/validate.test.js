@@ -99,10 +99,10 @@ test('phone and email helpers', () => {
 });
 
 test('i18n: t() fills placeholders and throws on anything missing', () => {
-  assert.equal(t('en', 'signature.date'), 'Signature & date');
+  assert.equal(t('en', 'footer.tagline'), 'Share boldly.');
   assert.equal(t('en', 'validation.max', { label: 'Name', max: 5 }), 'Name can be at most 5 characters.');
   assert.throws(() => t('en', 'no.such.key'), /no message "no.such.key"/);
-  assert.throws(() => t('xx', 'signature.date'), /no dictionary/);
+  assert.throws(() => t('xx', 'footer.tagline'), /no dictionary/);
   assert.throws(() => t('en', 'validation.max', { label: 'Name' }), /needs a value for \{max\}/);
   assert.throws(() => t('en', 'toString'), /no message/);
   assert.ok(hasMessage('en', 'footer.tagline'));

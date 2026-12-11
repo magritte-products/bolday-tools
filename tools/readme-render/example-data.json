@@ -1,0 +1,53 @@
+{
+  "about": "Invented example data for the README images (tools/render-readme-images.mjs). Every name, address, number and email here is made up. The addresses use the reserved example.com domain, the phone numbers are 555-style, and there is no identity number: no 12-digit number, no PAN, no GSTIN. tools/check-example-data.mjs checks this file and the render sources.",
+  "consentNotice": {
+    "values": {
+      "business.name": "Sample Stationers",
+      "business.email": "owner@example.com",
+      "business.phone": "5550100100",
+      "business.address1": "12 Example Lane",
+      "business.city": "Exampletown",
+      "business.state": "Sampleland",
+      "business.pin": "000001",
+      "purpose": "To hand over a parcel to the right person",
+      "documents": [
+        { "name": "Photo ID copy", "purpose": "To check who collects a parcel" }
+      ],
+      "durationDays": "30",
+      "officer.sameAsBusiness": true,
+      "officer.name": "Asha Example"
+    },
+    "customer": {
+      "customer.name": "Ravi Sample",
+      "customer.phone": "5550100101"
+    }
+  },
+  "requestToABusiness": {
+    "values": {
+      "to": "Sample Stationers",
+      "privacy": "privacy@example.com",
+      "name.first": "Ravi",
+      "name.last": "Sample",
+      "client": "Customer 0001",
+      "email": "ravi@example.com",
+      "ask1": true,
+      "ask2": true,
+      "row1.was": "My surname is spelled Smaple",
+      "row1.now": "Sample",
+      "row2.was": "My phone number ends 0102",
+      "row2.now": "5550100101"
+    }
+  },
+  "watermark": {
+    "document": {
+      "title": "SAMPLE IDENTITY CARD",
+      "notice": "Made up for this picture. Not a real document.",
+      "name": "Ravi Sample",
+      "born": "1 January 1990",
+      "card": "Card SAMPLE-0001"
+    },
+    "preset": "hotel",
+    "givenTo": "Sample Hotel",
+    "validUntil": "2027-01-31"
+  }
+}

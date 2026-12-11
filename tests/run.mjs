@@ -67,6 +67,9 @@ const BROWSER = [
   { id: 'BT-04', file: './draft-line.mjs', canary: /every output carries its form ID/ },
   { id: 'BT-05', file: './attribution.mjs', canary: [/^preview: off removes exactly/, /^watermark output: off draws no suffix/] },
   { id: 'BT-17', file: './form-line-visible.mjs', canary: /form line visible in print media$/ },
+  { id: 'BT-23', file: './readme-images.mjs', canary: [/^inputs: .*template word changed\]$/, /^re-render: .*print margin changed\]$/, /^README: .*alt text removed\]$/] },
+  { id: 'BT-26', file: './page-landscape.mjs', canary: /^T01: rule: the print stylesheet asks for A4 landscape/ },
+  { id: 'BT-27', file: './print-quality.mjs', canary: [/^TD3: print: every signature line has one label/, /^TD3: print: no placeholder caption under a blank/, /^TD3: print: no single-item list prints a bullet/] },
   { id: 'BT-25', file: './page-marker.mjs', canary: [/print copy: the page line is the header of a table/, /^T03: PDF: the first line of every page/, /^T03: PDF \(window\): the first line of every page/] },
   { id: 'BT-21', file: './legal-advice-once.mjs', canary: /^element renderer: .*exactly once/ },
   { id: 'BT-18', file: './page-mark.mjs', canary: [/^@page bottom-centre margin box/, /^page mark colour contrasts/, /^PDF text\b.* on every page$/, /^sheet form: @page bottom-centre/, /^sheet form: PDF text\b.* on every page$/] },
@@ -111,6 +114,7 @@ const REPO = [
   ['BT-15', 'template-pins', 'template wording pinned by SHA-256 (a change needs a new form version)'],
   ['BT-16', 'spdx-headers', 'SPDX header inside every code, doc and config file'],
   ['BT-19', 'ci-pins', 'CI installs pinned by hash (requirements, lockfile, workflows)'],
+  ['BT-24', 'example-data', 'example data holds no identity-number lookalike (Verhoeff-valid 12 digits, PAN, GSTIN)'],
 ];
 for (const [id, name, title] of REPO) {
   if (!want(id)) continue;
@@ -148,6 +152,35 @@ if (want('BT-20')) {
     rows.push({ id: 'BT-20', engine: 'node', check: 'canary: a site retiring a form this repository holds fails the test', ok: canaryOk, detail });
     summary.push(['BT-20', 'public set equals the site live set', ok && canaryOk]);
   }
+}
+
+// ---------------------------------------------------------------- BT-24 each rule of the example-data check, alone
+// A planted tree trips the check as a whole; these show every pattern catches its own kind, and that the +91 form of a
+// phone number is read. The canary is a copy of the check with that +91 rule taken out.
+if (want('BT-24')) {
+  const r = sh(NODE, ['--test', 'tests/example-data.test.mjs']);
+  const { ok, t } = nodeTestOk(r);
+  rows.push({ id: 'BT-24', engine: 'node', check: 'example-data rules, each pattern on its own', ok: ok && t.tests >= 8, detail: ok ? '' : `${JSON.stringify(t)} ${tail(r.out, 8)}` });
+  const scratch = mkdtempSync(join(tmpdir(), 'bt24-'));
+  let canaryOk = false;
+  let detail = '';
+  try {
+    mkdirSync(join(scratch, 'tools'), { recursive: true });
+    mkdirSync(join(scratch, 'tests'), { recursive: true });
+    cpSync(join(ROOT, 'tools', 'check-example-data.mjs'), join(scratch, 'tools', 'check-example-data.mjs'));
+    cpSync(join(ROOT, 'tests', 'example-data.test.mjs'), join(scratch, 'tests', 'example-data.test.mjs'));
+    const src = readFileSync(join(scratch, 'tools', 'check-example-data.mjs'), 'utf8');
+    const planted = src.replace("if (digits.length === 10) windows.add(`91${digits}`);", '');
+    if (planted === src) detail = 'could not plant: the +91 rule was not found';
+    else {
+      writeFileSync(join(scratch, 'tools', 'check-example-data.mjs'), planted);
+      const p = sh(NODE, ['--test', join(scratch, 'tests', 'example-data.test.mjs')]);
+      canaryOk = p.status !== 0 && tap(p.out).fail > 0;
+      detail = canaryOk ? '' : `planted copy passed: ${tail(p.out, 4)}`;
+    }
+  } finally { rmSync(scratch, { recursive: true, force: true }); }
+  rows.push({ id: 'BT-24', engine: 'node', check: 'canary: a check that ignores the +91 form fails its rule tests', ok: canaryOk, detail });
+  summary.push(['BT-24', 'example-data rules, each pattern on its own', ok && canaryOk]);
 }
 
 // ---------------------------------------------------------------- BT-22 the register's reading of a canary

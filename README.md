@@ -9,6 +9,20 @@ Free tools for Indian businesses that handle their customers' personal data: a c
 
 > **Every template here is a draft under legal review.** Each print template says so beside its form ID: `Form BOLDAY-T01-V1 (draft, under legal review)`. The page also prints `BOLDAY-T01-V1 · Personal Data Inventory and Processing Record`, `General template, not legal advice. Check it suits your business before use.` (once) and `Page n of N`. The builder's notice prints `Form BOLDAY-CNB-V4 (draft, under legal review) · This template is not legal advice.` See [Status](#status-draft-under-legal-review).
 
+## What it prints
+
+Pages made by the package's own print path: the consent notice from the builder, a letter a customer fills in to ask a business about their data, and a copy of a document marked by the watermark tool.
+
+![Page 1 of form BOLDAY-CNB-V4, the purpose notice and consent form, filled with made-up example data. A draft under legal review: "Form BOLDAY-CNB-V4 (draft, under legal review)" is printed at the top right of the page.](docs/images/BOLDAY-CNB-V4-p1.png)
+
+![Form BOLDAY-TD3-V1, the request to a business about my personal data, filled in with made-up example data, with its ticked requests and two correction rows. A draft under legal review: the form line "Form BOLDAY-TD3-V1 (draft, under legal review)" is printed at the top right and again at the foot.](docs/images/BOLDAY-TD3-V1-p1.png)
+
+![A made-up identity card, marked by the watermark tool with attribution on: diagonal lines of text name who the copy is for, why, and until when, and a band at the foot repeats those details. Example data: the card is made up.](docs/images/bolday-watermark-p1.png)
+
+Example data. Every template is a draft under legal review.
+
+The pictures are made by `node tools/render-readme-images.mjs` from the templates and the elements in this repository, with the fonts in `tools/readme-render/fonts/` and one fixture of invented data, so they show what the current code prints. CI makes them again and compares them with the committed files, so a change to a template or to the print CSS shows up as a failing check until the pictures are made again.
+
 ## What is in this repository
 
 | Path | What | Licence |
@@ -17,6 +31,8 @@ Free tools for Indian businesses that handle their customers' personal data: a c
 | `packages/elements` (`@bolday/tools-elements`) | The two custom elements below, and the print path | MIT |
 | `templates/<code>-<slug>/` | Template text: `meta.yaml` (form ID, status, fields) and `body.en.md` | CC BY 4.0 |
 | `assets/bolday-wordmark.svg` | The Bolday wordmark | Not licensed; see [TRADEMARKS.md](TRADEMARKS.md) |
+| `docs/images/` | The three pictures above | CC BY 4.0 for the template text they show; the Bolday name and owl in them stay under [TRADEMARKS.md](TRADEMARKS.md) |
+| `tools/readme-render/fonts/` | The fonts those pictures are drawn with | SIL OFL 1.1 |
 | `tools/`, `tests/`, `examples/` | Build scripts, checks and tests (never published to npm) | MIT |
 
 ## The two elements
@@ -97,6 +113,8 @@ The page number on a print template (`Page N of M`, or `Sheet no. ________` on t
 
 Every printed page of a form also starts with the form's ID and its state: `Form BOLDAY-T03-V1 (draft, under legal review)`, top right. The print copy is wrapped in a table whose header holds that line, and a browser repeats a table's header on every page the table spans; the header takes its own room, so it never sits on the text. It does not use an `@page` margin box (which only Chromium prints) or a fixed-position block (which lands on the text). Chromium prints it on every page: the test register reads the text of every page of every form, in inline and in window print mode. Firefox and Safari: whether they repeat the header on every printed page has not been measured. The register checks that the header is there and is a repeating header group in print media; it can read printed pages only in Chromium, because Firefox wrote no PDF when asked to print to a file in the test, and WebKit cannot print to a PDF from a test. The form line at the end of the form prints in every browser.
 
+The register forms (T01, T06A, T13, T14 and T15A) are wide tables, and print on A4 landscape, the orientation their templates ask for, with every column on the page. The other forms print on A4 portrait. This is the same in every browser: it is set by the `@page` rule of the print styles, which the test register checks in each engine, and in Chromium it reads the header of every column in a printed PDF.
+
 ## Embedding
 
 Use a pinned version with its SRI hash, always. Each release's notes give the hash for each file.
@@ -124,7 +142,8 @@ A package or repository anywhere else that uses the Bolday name is not ours. For
 
 - Code (`packages/`, `tools/`, `tests/`, `examples/`) and documentation: [MIT](LICENSE).
 - Template text (`templates/`): [CC BY 4.0](LICENSES/CC-BY-4.0.txt). If you change a template, say that you changed it.
-- The Bolday name, owl mark and wordmark: not licensed. See [TRADEMARKS.md](TRADEMARKS.md).
+- The Bolday name, owl mark and wordmark: not licensed. See [TRADEMARKS.md](TRADEMARKS.md). This holds where they appear in the pictures in `docs/images/`, which are otherwise CC BY 4.0.
+- The fonts in `tools/readme-render/fonts/`: [SIL Open Font License 1.1](LICENSES/OFL-1.1.txt).
 
 Every file states its licence, in an SPDX header or in [`REUSE.toml`](REUSE.toml).
 

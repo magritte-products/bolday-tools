@@ -7,8 +7,6 @@
  */
 
 const en = Object.freeze({
-  'signature.date': 'Signature & date',
-
   'footer.attribution.builder': 'Prepared with the consent notice builder at',
   'footer.attribution.templates': "Prepared with Bolday's free templates at",
   'footer.tagline': 'Share boldly.',
