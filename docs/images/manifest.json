@@ -18,7 +18,7 @@
       "height": 1755,
       "bytes": 369898,
       "sha256": "2fc83c90f4825e9f746a594499ba754cd93d9df379d13bade039a99238443cf3",
-      "inputsSha256": "153b402422927bccad5a2871dd52d98ad894167d5c4309c7c3937065074d50fe"
+      "inputsSha256": "e575d1786daf1a10b0f22beb24e1e7d329afacc7992ec5856d6a5cd19f2dad5d"
     },
     {
       "file": "BOLDAY-TD3-V1-p1.png",
@@ -28,7 +28,7 @@
       "height": 1755,
       "bytes": 208878,
       "sha256": "258177cc67b80b52ce82fe1eac6f1822d7eea8e5249b38a3c7801dbcc18bf7bc",
-      "inputsSha256": "af1e163efd6d774aa3a0fc3b5a6630afe32badce786ba5038766f713853b81f9"
+      "inputsSha256": "2708cbb7fe84cf9d3cabbd91089ab9f8667410e215586b2d545f97534c0c57cf"
     },
     {
       "file": "bolday-watermark-p1.png",
@@ -38,7 +38,7 @@
       "height": 1018,
       "bytes": 585612,
       "sha256": "cc3bdd3d0186fbc44714ae396a4a7b64440407742cbccc6b3db84981b2f9a6b0",
-      "inputsSha256": "c7e4c91dcb3fca5a89324ced53b66dd4a6fa6af9b7fe5f3ac46c2ce5f757cc35"
+      "inputsSha256": "4d65e37d6abc94fe275fd770496eb26e05ef3c32095ae4f1f216ee6ba353ca75"
     }
   ],
   "totalBytes": 1164388

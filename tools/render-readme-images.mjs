@@ -79,6 +79,19 @@ export const IMAGES = [
 
 const read = (rel) => readFileSync(join(ROOT, rel));
 
+/**
+ * A file name against a pattern with at most one '*', which stands for any run of characters but '/'. A plain prefix and suffix
+ * comparison, not a RegExp, so no character of the pattern but '*' means anything.
+ */
+export function globMatch(pattern, name) {
+  const star = pattern.indexOf('*');
+  if (star < 0) return pattern === name;
+  const prefix = pattern.slice(0, star);
+  const suffix = pattern.slice(star + 1);
+  if (suffix.includes('*')) throw new Error(`glob ${pattern}: one '*' only`);
+  return !name.includes('/') && name.length >= prefix.length + suffix.length && name.startsWith(prefix) && name.endsWith(suffix);
+}
+
 /** The files an image depends on, as paths relative to the repository root. */
 export function inputFiles(img) {
   const globs = [...(img.kind === 'watermark' ? WATERMARK_SOURCES : PRINT_SOURCES)];
@@ -87,8 +100,8 @@ export function inputFiles(img) {
   for (const g of globs) {
     if (!g.includes('*')) { out.add(g); continue; }
     const dir = dirname(g);
-    const re = new RegExp(`^${g.slice(dir.length + 1).replace(/[.]/g, '\\.').replace(/\*/g, '.*')}$`);
-    for (const f of readdirSync(join(ROOT, dir)).sort()) if (re.test(f) && statSync(join(ROOT, dir, f)).isFile()) out.add(`${dir}/${f}`);
+    const pattern = g.slice(dir.length + 1);
+    for (const f of readdirSync(join(ROOT, dir)).sort()) if (globMatch(pattern, f) && statSync(join(ROOT, dir, f)).isFile()) out.add(`${dir}/${f}`);
   }
   return [...out].sort();
 }
