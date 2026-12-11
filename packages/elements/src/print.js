@@ -37,6 +37,11 @@ export const PAGE_LINE_ATTRIBUTE = 'data-page-line';
 
 const pageLineOf = (notice) => notice.getAttribute(PAGE_LINE_ATTRIBUTE) || null;
 
+/** The page orientation the template asks for ('portrait' or 'landscape'), set by buildNotice: the print rules use it for @page. */
+export const ORIENTATION_ATTRIBUTE = 'data-orientation';
+
+const orientationOf = (notice) => (notice.getAttribute(ORIENTATION_ATTRIBUTE) === 'landscape' ? 'landscape' : 'portrait');
+
 /**
  * The print copy inside a table whose header is the page line; the copy itself when there is no page line.
  * @param {Document} doc
@@ -81,7 +86,7 @@ function printInline(notice, { doc, nonce, onDone }) {
   container.setAttribute(PRINT_ROOT_ATTRIBUTE, '');
   container.append(withPageLine(doc, doc.importNode(notice, true), pageLineOf(notice)));
 
-  const css = printCss(pageMarkOf(notice), Boolean(pageLineOf(notice)));
+  const css = printCss(pageMarkOf(notice), Boolean(pageLineOf(notice)), orientationOf(notice));
   const sheet = constructSheet(doc, css);
   // The <style> carries the host's nonce. Without a nonce it is added only where constructed stylesheets are
   // unavailable: a host whose style-src lists no nonce would refuse it, and the adopted copy already applies.
@@ -131,7 +136,7 @@ function printWindow(notice, { doc, nonce, title, lang }) {
     const d = w.document;
     d.documentElement.lang = lang || 'en';
     d.title = title || '';
-    const css = windowPrintCss(pageMarkOf(notice), Boolean(pageLineOf(notice)));
+    const css = windowPrintCss(pageMarkOf(notice), Boolean(pageLineOf(notice)), orientationOf(notice));
     const sheet = constructSheet(d, css);
     if (sheet) d.adoptedStyleSheets = [sheet];
     else (d.head ?? d.documentElement).append(styleElement(d, css, nonce));

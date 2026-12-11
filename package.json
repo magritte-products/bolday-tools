@@ -14,8 +14,9 @@
     "build": "node tools/build.mjs && node tools/bundle-templates.mjs",
     "test": "node tests/run.mjs",
     "test:unit": "node --test \"packages/*/test/**/*.test.js\" tests/dco-merge.test.mjs",
-    "test:browser": "node tests/run.mjs --only=BT-01,BT-02,BT-03,BT-04,BT-05,BT-14,BT-17,BT-18,BT-25",
+    "test:browser": "node tests/run.mjs --only=BT-01,BT-02,BT-03,BT-04,BT-05,BT-14,BT-17,BT-18,BT-23,BT-25,BT-26,BT-27",
     "check": "node tools/run-checks.mjs && node tools/check-pack.mjs",
-    "csp-probe": "node tests/csp-probe.mjs"
+    "csp-probe": "node tests/csp-probe.mjs",
+    "render:readme": "node tools/render-readme-images.mjs"
   }
 }

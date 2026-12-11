@@ -48,7 +48,7 @@ export const NOTICE_CSS = `
 .bcnb-notice .bcnb-sig-space { display: block; block-size: 2.6em; border-bottom: 1px solid #111; }
 .bcnb-notice .bcnb-sig-name { display: block; margin-top: 0.3em; font-weight: 700; }
 .bcnb-notice .bcnb-sig-name .bcnb-blank { margin: 0; }
-.bcnb-notice .bcnb-sig-role, .bcnb-notice .bcnb-sig-date { display: block; font-size: 9pt; color: #333; }
+.bcnb-notice .bcnb-sig-role { display: block; font-size: 9pt; color: #333; }
 .bcnb-notice .bcnb-page-break { break-after: page; page-break-after: always; block-size: 0; }
 .bcnb-notice .bcnb-footer { margin-top: 1.4em; padding-top: 0.6em; border-top: 1px solid #999; font-size: 8.5pt; color: #333; break-inside: avoid; page-break-inside: avoid; }
 .bcnb-notice .bcnb-footer-line { margin: 0; }
@@ -190,6 +190,8 @@ const SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvet
 
 /** The height of the page line's header row; the page's top margin is shortened by this much, so the text of a form starts where it would without the line. */
 const PAGE_LINE_HEIGHT = '6mm';
+/** The page size a template asks for: A4, in the orientation of its `orientation` (anything but 'landscape' is portrait). */
+export const pageSize = (orientation) => (orientation === 'landscape' ? 'A4 landscape' : 'A4 portrait');
 const PAGE_MARGIN = (pageLine) => (pageLine ? `calc(16mm - ${PAGE_LINE_HEIGHT}) 15mm 16mm 15mm` : '16mm 15mm 16mm 15mm');
 
 /**
@@ -206,31 +208,46 @@ ${scope}.bcnb-print-table > thead > tr > .bcnb-page-line { block-size: ${PAGE_LI
 }
 
 /**
+ * Print-only rules for what the page shows twice or as a stray mark: the small caption under a write-on rule (a placeholder:
+ * the rule keeps the label around it, or its column head) does not print, and a list of one plain item prints as a plain line.
+ * Both stay as they are on screen. The caption is hidden, not removed, so its room stays under the rule for the pen and no
+ * form changes its page count.
+ */
+function printQualityRules(scope = '') {
+  return `${scope}.bcnb-notice .bcnb-blank-label { visibility: hidden; }
+${scope}.bcnb-notice ul.bcnb-single { list-style: none; padding-inline-start: 0; }
+`;
+}
+
+/**
  * Rules for the light-DOM print copy: hidden on screen; in print, every other child of <body> is
- * hidden and only the copy shows, on A4 portrait, with the page mark (if any) in the bottom margin.
+ * hidden and only the copy shows, on A4 in the template's orientation, with the page mark (if any) in the bottom margin.
  * @param {string|null} [pageMark] a page mark's text
  * @param {boolean} [pageLine] true when the copy is wrapped with a page line (the top margin shrinks by the line's height)
+ * @param {'portrait'|'landscape'} [orientation] the page orientation the template asks for
  */
-export function printCss(pageMark = null, pageLine = false) {
+export function printCss(pageMark = null, pageLine = false, orientation = 'portrait') {
   return `
 .bcnb-print-root { display: none; }
 @media print {
-  @page { size: A4 portrait; margin: ${PAGE_MARGIN(pageLine)}; }
+  @page { size: ${pageSize(orientation)}; margin: ${PAGE_MARGIN(pageLine)}; }
   ${pageMarkRule(pageMark)}  html, body { background: #fff !important; }
   body > *:not(.bcnb-print-root) { display: none !important; }
   body > .bcnb-print-root { display: block !important; margin: 0 !important; padding: 0 !important; }
   .bcnb-print-root .bcnb-notice { max-inline-size: none; margin: 0; padding: 0; box-shadow: none; }
   .bcnb-print-root a { color: #111; }
-  ${pageLineRules('.bcnb-print-root ')}}
+  ${printQualityRules('.bcnb-print-root ')}  ${pageLineRules('.bcnb-print-root ')}}
 ` + NOTICE_CSS;
 }
 
 /** The stylesheet of a print window (print-mode="window"), where the notice is the whole page. */
-export function windowPrintCss(pageMark = null, pageLine = false) {
+export function windowPrintCss(pageMark = null, pageLine = false, orientation = 'portrait') {
   return `
-@page { size: A4 portrait; margin: ${PAGE_MARGIN(pageLine)}; }
+@page { size: ${pageSize(orientation)}; margin: ${PAGE_MARGIN(pageLine)}; }
 ${pageMarkRule(pageMark)}html, body { margin: 0; background: #fff; }
 @media screen { body { padding: 16mm 15mm; } }
+@media print {
+${printQualityRules('body ')}}
 ${pageLineRules()}` + NOTICE_CSS;
 }
 

@@ -15,10 +15,10 @@
  * bolday:reset.
  */
 
-import { parseMeta, parseBody, render, validate as validateValues, defaultValues, t as coreT } from '../../core/src/index.js';
+import { parseMeta, parseBody, render, validate as validateValues, defaultValues } from '../../core/src/index.js';
 import { META_YAML, BODY } from './cnb-template.js';
 import { BUILDER_CSS, applyStyles } from './styles.js';
-import { printNotice, cleanupPrint, PAGE_MARK_ATTRIBUTE, PAGE_LINE_ATTRIBUTE } from './print.js';
+import { printNotice, cleanupPrint, PAGE_MARK_ATTRIBUTE, PAGE_LINE_ATTRIBUTE, ORIENTATION_ATTRIBUTE } from './print.js';
 
 export { printNotice };
 import { owlMark } from './wordmark.js';
@@ -197,6 +197,7 @@ export function buildNotice(doc, model) {
   article.dataset.formId = model.id;
   if (model.footer.pageMark) article.setAttribute(PAGE_MARK_ATTRIBUTE, model.footer.pageMark.text);
   if (model.footer.pageLine) article.setAttribute(PAGE_LINE_ATTRIBUTE, model.footer.pageLine);
+  if (model.orientation) article.setAttribute(ORIENTATION_ATTRIBUTE, model.orientation);
 
   for (const block of model.blocks) {
     switch (block.type) {
@@ -239,6 +240,8 @@ export function buildNotice(doc, model) {
       }
       case 'list': {
         const ul = el('ul');
+        // A list of one plain item (a legal-basis line such as "Your right · Act s.11–14") prints as a plain line, not a lone bullet.
+        if (block.items.length === 1 && (block.items[0].tick === null || block.items[0].tick === undefined)) ul.className = 'bcnb-single';
         for (const item of block.items) {
           const li = el('li');
           if (item.tick !== null && item.tick !== undefined) {
@@ -263,9 +266,7 @@ export function buildNotice(doc, model) {
           appendRuns(doc, name, item.name);
           const role = el('span', 'bcnb-sig-role');
           role.textContent = item.role;
-          const date = el('span', 'bcnb-sig-date');
-          date.textContent = coreT(model.lang, 'signature.date');
-          sig.append(space, name, role, date);
+          sig.append(space, name, role);
           wrap.append(sig);
         }
         article.append(wrap);

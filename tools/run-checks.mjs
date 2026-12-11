@@ -55,6 +55,8 @@ const CHECKS = [
     real: node('check-ci-pins.mjs'), fixture: node('check-ci-pins.mjs', '--fixture'), empty: node('check-ci-pins.mjs', emptyDir) },
   { name: 'secrets', file: 'check-secrets.sh',
     real: sh('check-secrets.sh'), fixture: sh('check-secrets.sh', '--fixture'), empty: sh('check-secrets.sh', emptyDir) },
+  { name: 'example-data', file: 'check-example-data.mjs',
+    real: node('check-example-data.mjs'), fixture: node('check-example-data.mjs', '--fixture'), empty: node('check-example-data.mjs', emptyDir) },
 ];
 
 // Checks owned elsewhere in tools/: included when the file exists. Each takes --fixture for its planted failure.

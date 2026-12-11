@@ -3,14 +3,13 @@
 //
 // Plain text of a DocModel from @bolday/tools-core render(). Used by tools/bundle-templates.mjs (body.en.txt in
 // the static bundle) and by the draft-line test. An empty slot prints as a write-on blank with its label.
-// Signatures print the same caption the element prints under each signature ("Signature & date"). The footer is
+// A signature prints its blank, its name and its role, as the element does. The footer is
 // the code line, the usage sentence and the page mark (print templates only), then the tagline, then one line: attribution · form
 // line (as the element prints it); with attribution off, the same lines and the form line. Plain text has
 // no pages, so the page mark prints without numbers: a 'page' mark prints nothing, a 'sheet' mark prints "Sheet no."
 // with a write-on blank. The placeholders {page}, {pages} and {line} are filled by a
 // renderer with a page counter; they never appear in the text.
 
-import { t } from '../packages/core/src/index.js';
 
 export const BLANK = '________';
 
@@ -44,7 +43,7 @@ export function docToText(doc) {
       case 'paragraph': out.push(runsText(b.runs)); break;
       case 'table': out.push([b.head, ...b.rows].map((row) => `| ${row.map(runsText).join(' | ')} |`).join('\n')); break;
       case 'list': out.push(b.items.map((i) => `- ${i.tick === null || i.tick === undefined ? '' : i.tick ? '[x] ' : '[ ] '}${runsText(i.runs)}`).join('\n')); break;
-      case 'signatures': out.push(b.items.map((i) => `${BLANK}\n${runsText(i.name)}\n${i.role}\n${t(doc.lang ?? 'en', 'signature.date')}`).join('\n\n')); break;
+      case 'signatures': out.push(b.items.map((i) => `${BLANK}\n${runsText(i.name)}\n${i.role}`).join('\n\n')); break;
       case 'rule': out.push('---'); break;
       case 'pageBreak': out.push('\f'); break;
       default: throw new Error(`docToText: unknown block type ${b.type}`);

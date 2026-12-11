@@ -1,0 +1,45 @@
+{
+  "about": "Made by tools/render-readme-images.mjs. inputsSha256 hashes the files an image is made from; sha256 is the PNG. The check in tests/readme-images.mjs fails when either no longer matches.",
+  "width": 1240,
+  "clock": "2026-12-01T05:30:00Z",
+  "chromium": "158.0.8127.36",
+  "pdfjs": "6.5.438",
+  "fonts": {
+    "Inter-Bold.otf": "19c224a7b10f246964f9c7ae14e6beb312d815fa42ae234c2cc5c3533ed2d0c3",
+    "Inter-Regular.otf": "cb27fa931bf5cef41555efc923d2f1edf3826630ff5c7d0857f4333697419f27",
+    "NotoSansSymbols2-Regular.ttf": "21cbbb023e18dbe2e868093d14ce04745b87a19689b1a6f2be2b9a83a4d86680"
+  },
+  "images": [
+    {
+      "file": "BOLDAY-CNB-V4-p1.png",
+      "formId": "BOLDAY-CNB-V4",
+      "page": 1,
+      "width": 1240,
+      "height": 1755,
+      "bytes": 369898,
+      "sha256": "2fc83c90f4825e9f746a594499ba754cd93d9df379d13bade039a99238443cf3",
+      "inputsSha256": "153b402422927bccad5a2871dd52d98ad894167d5c4309c7c3937065074d50fe"
+    },
+    {
+      "file": "BOLDAY-TD3-V1-p1.png",
+      "formId": "BOLDAY-TD3-V1",
+      "page": 1,
+      "width": 1240,
+      "height": 1755,
+      "bytes": 208878,
+      "sha256": "258177cc67b80b52ce82fe1eac6f1822d7eea8e5249b38a3c7801dbcc18bf7bc",
+      "inputsSha256": "af1e163efd6d774aa3a0fc3b5a6630afe32badce786ba5038766f713853b81f9"
+    },
+    {
+      "file": "bolday-watermark-p1.png",
+      "formId": null,
+      "page": 1,
+      "width": 1240,
+      "height": 1018,
+      "bytes": 585612,
+      "sha256": "cc3bdd3d0186fbc44714ae396a4a7b64440407742cbccc6b3db84981b2f9a6b0",
+      "inputsSha256": "c7e4c91dcb3fca5a89324ced53b66dd4a6fa6af9b7fe5f3ac46c2ce5f757cc35"
+    }
+  ],
+  "totalBytes": 1164388
+}

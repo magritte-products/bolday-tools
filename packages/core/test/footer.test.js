@@ -151,3 +151,9 @@ test('render() carries the page line in the footer of the model', () => {
   const model = render({ meta: printMeta(), body: { en: parseBody('# Counter Poster\n\n{{business.name}}') } }, {});
   assert.equal(model.footer.pageLine, 'Form BOLDAY-T02P-V1 (draft, under legal review)');
 });
+
+test('render() carries the orientation of the template in the model', () => {
+  const body = { en: parseBody('# Register\n\n{{business.name}}') };
+  assert.equal(render({ meta: printMeta(), body }, {}).orientation, 'portrait');
+  assert.equal(render({ meta: printMeta({ orientation: 'landscape' }), body }, {}).orientation, 'landscape');
+});
